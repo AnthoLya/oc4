@@ -33,7 +33,7 @@ class Joueur:
             date.fromisoformat(data["date_de_naissance"]),
         )
 
-    @property
+    @property #equivalent a un getter (def get_nom(self): return self._nom)
     def nom(self):
         return self._nom
 
@@ -127,9 +127,9 @@ class Tour:
 
 
 class Tournoi:
-    def __init__(self, nom, lieu, date_de_debut, date_de_fin,
+    def __init__(self, nom_tournoi, lieu, date_de_debut, date_de_fin,
                  description="", nombre_de_tours=4):
-        self._nom = nom
+        self._nom_tournoi = nom_tournoi
         self._lieu = lieu
         self._date_de_debut = date_de_debut      # datetime.date
         self._date_de_fin = date_de_fin          # datetime.date
@@ -140,7 +140,7 @@ class Tournoi:
         self._description = description
 
     def creer_tournoi(self):
-        print(f"Tournoi créé : {self._nom} à {self._lieu} "
+        print(f"Tournoi créé : {self._nom_tournoi} à {self._lieu} "
               f"({self._nombre_de_tours} tours)")
 
     def ajouter_joueur(self, joueur):
@@ -184,7 +184,7 @@ class Tournoi:
 
     def to_dict(self):
         return {
-            "nom": self._nom,
+            "nom_tournoi": self._nom_tournoi,
             "lieu": self._lieu,
             "date_de_debut": self._date_de_debut.isoformat(),
             "date_de_fin": self._date_de_fin.isoformat(),
@@ -198,7 +198,7 @@ class Tournoi:
     @classmethod
     def from_dict(cls, data):
         tournoi = cls(
-            data["nom"],
+            data["nom_tournoi"],
             data["lieu"],
             date.fromisoformat(data["date_de_debut"]),
             date.fromisoformat(data["date_de_fin"]),

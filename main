@@ -1,0 +1,245 @@
+import random
+from datetime import date
+from datetime import datetime
+
+
+
+class Joueur:
+    def __init__(self, nom, prenom, identifiantNationalDEchecs, dateDeNaissance):
+        # Attributs privés (convention : un underscore)
+        self._nom = nom
+        self._prenom = prenom
+        self._identifiantNationalDEchecs = identifiantNationalDEchecs
+        self._dateDeNaissance = dateDeNaissance  # objet datetime.date
+
+    def creerJoueur(self):
+        print(f"Joueur créé : {self._nom} {self._prenom} "
+              f"({self._identifiantNationalDEchecs})")
+
+    def toDict(self):
+        return {
+            "nom": self._nom,
+            "prenom": self._prenom,
+            "identifiantNationalDEchecs": self._identifiantNationalDEchecs,
+            "dateDeNaissance": self._dateDeNaissance.isoformat(),
+        }
+
+    @classmethod
+    def fromDict(cls, data):
+        return cls(
+            data["nom"],
+            data["prenom"],
+            data["identifiantNationalDEchecs"],
+            date.fromisoformat(data["dateDeNaissance"]),
+        )
+
+
+
+class Match:
+    def __init__(self, joueur1, joueur2, score1=0.0, score2=0.0):
+        self._joueur1 = joueur1  # objet Joueur
+        self._joueur2 = joueur2  # objet Joueur
+        self._score1 = score1
+        self._score2 = score2
+
+    def creerMatch(self):
+        print(f"Match créé : {self._joueur1._nom} vs {self._joueur2._nom}")
+
+    def definirResultat(self, score1, score2):
+        self._score1 = score1
+        self._score2 = score2
+
+    def toDict(self):
+        return {
+            "joueur1": self._joueur1.toDict(),
+            "joueur2": self._joueur2.toDict(),
+            "score1": self._score1,
+            "score2": self._score2,
+        }
+
+    @classmethod
+    def fromDict(cls, data):
+        return cls(
+            Joueur.fromDict(data["joueur1"]),
+            Joueur.fromDict(data["joueur2"]),
+            data["score1"],
+            data["score2"],
+        )
+
+
+
+class Tour:
+    def __init__(self, nomDeTour, matchs=None):
+        self._nomDeTour = nomDeTour
+        self._matchs = matchs if matchs is not None else []  # list[Match]
+        self._dateEtHeureDebut = datetime.now()
+        self._dateEtHeureFin = None  # pas encore terminé
+
+    def creerTour(self):
+        print(f"Tour créé avec {len(self._matchs)} matchs")
+
+    def terminerTour(self):
+        self._dateEtHeureFin = datetime.now()
+
+    def toDict(self):
+        return {
+            "nomDeTour": self._nomDeTour,
+            "matchs": [m.toDict() for m in self._matchs],
+            "dateEtHeureDebut": self._dateEtHeureDebut.isoformat(),
+            "dateEtHeureFin": (self._dateEtHeureFin.isoformat()
+                               if self._dateEtHeureFin else None),
+        }
+
+    @classmethod
+    def fromDict(cls, data):
+        matchs = [Match.fromDict(m) for m in data["matchs"]]
+        tour = cls(data["nomDeTour"], matchs)
+        tour._dateEtHeureDebut = datetime.fromisoformat(data["dateEtHeureDebut"])
+        if data["dateEtHeureFin"]:
+            tour._dateEtHeureFin = datetime.fromisoformat(data["dateEtHeureFin"])
+        return tour
+
+
+
+
+class Tournoi:
+    def __init__(self, nom, lieu, dateDeDebut, dateDeFin,
+                 description="", nombreDeTours=4):
+        self._nom = nom
+        self._lieu = lieu
+        self._dateDeDebut = dateDeDebut      # datetime.date
+        self._dateDeFin = dateDeFin          # datetime.date
+        self._nombreDeTours = nombreDeTours  # 4 par défaut
+        self._tourActuel = 0                 # aucun tour joué au départ
+        self._tours = []                     # list[Tour]
+        self._joueurs = []                   # list[Joueur]
+        self._description = description
+
+    def creerTournoi(self):
+        print(f"Tournoi créé : {self._nom} à {self._lieu} "
+              f"({self._nombreDeTours} tours)")
+
+    def ajouterJoueur(self, joueur):
+        self._joueurs.append(joueur)
+
+    def calculerScores(self):
+        """Retourne un dict {identifiant du joueur: score total}."""
+        scores = {j._identifiantNationalDEchecs: 0.0 for j in self._joueurs}
+        for tour in self._tours:
+            for match in tour._matchs:
+                scores[match._joueur1._identifiantNationalDEchecs] += match._score1
+                scores[match._joueur2._identifiantNationalDEchecs] += match._score2
+        return scores
+
+    def genererPaires(self):
+        """Crée le prochain Tour avec ses Matchs et l'ajoute au tournoi."""
+        if self._tourActuel >= self._nombreDeTours:
+            print("Le tournoi est terminé.")
+            return None
+
+        joueurs = list(self._joueurs)  # copie, pour ne pas modifier l'original
+        if self._tourActuel == 0:
+            # 1er tour : paires au hasard
+            random.shuffle(joueurs)
+        else:
+            # Tours suivants : on trie par score décroissant
+            scores = self.calculerScores()
+            random.shuffle(joueurs)  # départage les égalités au hasard
+            joueurs.sort(key=lambda j: scores[j._identifiantNationalDEchecs],
+                         reverse=True)
+
+        # On associe les joueurs deux par deux
+        matchs = []
+        for i in range(0, len(joueurs) - 1, 2):
+            matchs.append(Match(joueurs[i], joueurs[i + 1]))
+
+        self._tourActuel += 1
+        tour = Tour(f"Round {self._tourActuel}", matchs)
+        self._tours.append(tour)
+        return tour
+
+    def toDict(self):
+        return {
+            "nom": self._nom,
+            "lieu": self._lieu,
+            "dateDeDebut": self._dateDeDebut.isoformat(),
+            "dateDeFin": self._dateDeFin.isoformat(),
+            "nombreDeTours": self._nombreDeTours,
+            "tourActuel": self._tourActuel,
+            "tours": [t.toDict() for t in self._tours],
+            "joueurs": [j.toDict() for j in self._joueurs],
+            "description": self._description,
+        }
+
+    @classmethod
+    def fromDict(cls, data):
+        tournoi = cls(
+            data["nom"],
+            data["lieu"],
+            date.fromisoformat(data["dateDeDebut"]),
+            date.fromisoformat(data["dateDeFin"]),
+            data["description"],
+            data["nombreDeTours"],
+        )
+        tournoi._tourActuel = data["tourActuel"]
+        tournoi._tours = [Tour.fromDict(t) for t in data["tours"]]
+        tournoi._joueurs = [Joueur.fromDict(j) for j in data["joueurs"]]
+        return tournoi
+
+
+
+# Test rapide (avec Joueur, Match et Tour définis au-dessus)
+tournoi = Tournoi("Open de Nantes", "Nantes",
+                  date(2026, 12, 10), date(2026, 12, 12))
+tournoi.creerTournoi()
+
+tournoi.ajouterJoueur(Joueur("Dupont", "Marie", "AB12345", date(1990, 5, 17)))
+tournoi.ajouterJoueur(Joueur("Martin", "Paul", "CD67890", date(1985, 3, 2)))
+tournoi.ajouterJoueur(Joueur("Durand", "Lea", "EF11111", date(1995, 8, 21)))
+tournoi.ajouterJoueur(Joueur("Petit", "Hugo", "GH22222", date(2000, 1, 9)))
+
+tour1 = tournoi.genererPaires()
+tour1._matchs[0].definirResultat(1.0, 0.0)
+tour1._matchs[1].definirResultat(0.5, 0.5)
+tour1.terminerTour()
+
+print(tournoi.calculerScores())
+
+tour2 = tournoi.genererPaires()  # apparie selon les scores
+tour2.creerTour()
+
+# Sauvegarde / rechargement
+d = tournoi.toDict()
+tournoi2 = Tournoi.fromDict(d)
+print(tournoi2.calculerScores())
+
+
+
+
+
+
+
+
+
+
+
+
+
+#Methode polymorphe par defaut 
+#def afficherMenu(self): 
+#print("Menu Utilisateur : Profil | Aide | Déconnexion") 
+
+#Classe Fille specialisee 
+#class Joueur(Utilisateur): 
+#def __init__(self, email, mdp_hash, elo=1200): super().__init__(email, mdp_hash) 
+#self.classementElo = elo 
+
+#Redefinition (Polymorphisme) 
+#def afficherMenu(self): 
+#print("Menu Joueur : Jouer une partie | Mes statistiques | Déconnexion") 
+
+#Instance et demonstration 
+#joueur_alice = Joueur("alice@chess.com", "hash_mdp_alice") 
+#admin_bob = Utilisateur("bob@admin.com", "hash_mdp_bob") #Imaginons qu'Admin n'ajoute pas de méthode supplémentaire pour cet exemple # L'appel est uniforme (Polymorphisme) 
+#joueur_alice.afficherMenu() #Affiche : "Menu Joueur : ..." 
+#admin_bob.afficherMenu()   #Affiche : "Menu Utilisateur : ..." 

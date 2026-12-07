@@ -1,5 +1,5 @@
 from models.tournament import Tournament
-from utils.stockage import load_tournaments, save_tournaments, save_tournament
+from utils.stockage import load_tournaments, save_tournament
 
 
 class TournamentController:
@@ -29,7 +29,6 @@ class TournamentController:
                 is_running = False
             else:
                 self.menu_view.display_message("Choix invalide.")
-            
 
     def create_tournament(self):
         (nom, lieu, debut, fin,
@@ -63,7 +62,7 @@ class TournamentController:
         self.menu_view.display_message(
             f"Tournoi '{chosen.nom_tournoi}' chargé avec succès."
         )
-   
+
     def generate_round(self):
         if not self.check_active_tournament():
             return

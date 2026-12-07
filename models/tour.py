@@ -1,6 +1,7 @@
 from datetime import datetime
 from models.match import Match
 
+
 class Tour:
     def __init__(self, nom_de_tour, matchs=None):
         self._nom_de_tour = nom_de_tour
@@ -35,7 +36,7 @@ class Tour:
     @property
     def matchs(self):
         return self._matchs
-    
+
     @property
     def nom_de_tour(self):
         return self._nom_de_tour
@@ -51,4 +52,3 @@ class Tour:
     @property
     def tour_est_termine(self):
         return self._date_et_heure_fin is not None
-    

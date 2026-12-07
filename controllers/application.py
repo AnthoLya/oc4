@@ -13,7 +13,7 @@ class Application:
 
         self.tournament_controller = TournamentController(
             self.menu_view, TournamentView())
-        
+
         self.player_controller = PlayerController(
             self.menu_view, PlayerView(), self.tournament_controller)
 

@@ -11,6 +11,7 @@ def ask_integer(question, defaut):
             return int(saisie)
         print("Veuillez entrer un nombre entier positif.")
 
+
 def ask_date(question, minimum=None):
     while True:
         saisie = input(question)
@@ -25,6 +26,7 @@ def ask_date(question, minimum=None):
             continue
         return resultat
 
+
 def ask_identifiant(question):
     while True:
         saisie = input(question).strip()
@@ -32,6 +34,7 @@ def ask_identifiant(question):
             return saisie.upper()
         print("Identifiant invalide. Il doit comporter 2 lettres "
               "suivies de 5 chiffres (ex : AB12345).")
+
 
 def ask_texte(question):
     while True:

@@ -1,4 +1,5 @@
-from utils.saisie import ask_integer, ask_date
+from utils.saisie import ask_integer
+
 
 class ReportView:
     def display_player_list(self, players):
@@ -35,8 +36,8 @@ class ReportView:
         print(f"\nRésultats de {tour.nom_de_tour}")
         for match in tour.matchs:
             print(f"  {match.player1.nom} ({match.score1}) vs "
-                f"{match.player2.nom} ({match.score2})")
-    
+                  f"{match.player2.nom} ({match.score2})")
+
     def display_tournament_details(self, tournament):
         print(f"\n=== {tournament.nom_tournoi} ===")
         print(f"Lieu : {tournament.lieu}")
@@ -50,13 +51,13 @@ class ReportView:
         for tour in tournament.tours:
             debut = tour.date_et_heure_debut.strftime("%d/%m/%Y %H:%M")
             fin = (tour.date_et_heure_fin.strftime("%d/%m/%Y %H:%M")
-                if tour.date_et_heure_fin else "en cours")
+                   if tour.date_et_heure_fin else "en cours")
             print(f"\n{tour.nom_de_tour} (début : {debut} / fin : {fin})")
             for match in tour.matchs:
                 score1 = match.score1 if match.score1 is not None else "-"
                 score2 = match.score2 if match.score2 is not None else "-"
                 print(f"  {match.player1.nom} ({score1}) vs "
-                    f"{match.player2.nom} ({score2})")
+                      f"{match.player2.nom} ({score2})")
         print("\nClassement :")
         for position, (player, score) in enumerate(tournament.get_ranking(), start=1):
             print(f"  {position}. {player.nom} {player.prenom} : {score} pt(s)")

@@ -1,6 +1,7 @@
 from models.player import Player
 from utils import stockage
 
+
 class PlayerController:
     def __init__(self, menu_view, player_view, tournament_controller):
         self.menu_view = menu_view
@@ -25,7 +26,6 @@ class PlayerController:
                     "Choix invalide."
                 )
 
-
     def create_player(self):
         nom, prenom, identifiant, date_de_naissance = (
             self.player_view.ask_player_info())
@@ -35,7 +35,6 @@ class PlayerController:
             f"Joueur {nom} {prenom} créé."
         )
         self.utils.save_players([p.to_dict() for p in self.players])
-
 
     def add_player_to_tournament(self):
         if not self.tournament_controller.check_active_tournament():
@@ -54,4 +53,3 @@ class PlayerController:
                 "Ce joueur participe déjà au tournoi."
             )
         self.tournament_controller.save_current()
-     

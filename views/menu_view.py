@@ -1,7 +1,7 @@
 class MenuView:
     def __init__(self):
         pass
-    
+
     def display_main_menu(self):
         print("\n=== Gestionnaire de tournois d'échecs ===")
         print("1. Menu des tournois")

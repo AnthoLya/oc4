@@ -4,6 +4,7 @@ from models.tour import Tour
 from models.player import Player
 from models.match import Match
 
+
 class Tournament:
     def __init__(self, nom_tournoi, lieu, date_de_debut, date_de_fin,
                  description="", nombre_de_tours=4):
@@ -74,7 +75,7 @@ class Tournament:
         scores = self.calculer_scores()
         ranking = [(p, scores[p.identifiant]) for p in self._players]
         return sorted(ranking, key=lambda item: (-item[1], item[0].nom, item[0].prenom))
-    
+
     def to_dict(self):
         return {
             "nom_tournoi": self._nom_tournoi,
@@ -102,7 +103,6 @@ class Tournament:
         tournoi._tours = [Tour.from_dict(t) for t in data["tours"]]
         tournoi._players = [Player.from_dict(j) for j in data["joueurs"]]
         return tournoi
-
 
     @property
     def nom_tournoi(self):

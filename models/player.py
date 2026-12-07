@@ -7,7 +7,7 @@ class Player:
         # Attributs privés (convention : un underscore)
         self._nom = nom
         self._prenom = prenom
-        self._identifiant_national_d_echecs = identifiant_national_d_echecs #Type AB12345
+        self._identifiant_national_d_echecs = identifiant_national_d_echecs  # Type AB12345
         self._date_de_naissance = date_de_naissance  # objet datetime.date
 
     def create_player(self):
@@ -18,7 +18,6 @@ class Player:
         tournament.add_player(self)
         print(f"Joueur {self._nom} {self._prenom} ajouté au tournoi "
               f"{tournament.nom}.")
-
 
     def to_dict(self):
         return {
@@ -37,15 +36,14 @@ class Player:
             date.fromisoformat(data["date_de_naissance"]),
         )
 
-    @property #equivalent a un getter (def get_nom(self): return self._nom)
+    @property  # equivalent a un getter (def get_nom(self): return self._nom)
     def nom(self):
         return self._nom
-    
+
     @property
     def prenom(self):
         return self._prenom
-    
+
     @property
     def identifiant(self):
         return self._identifiant_national_d_echecs
-

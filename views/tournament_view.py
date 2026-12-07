@@ -1,5 +1,6 @@
 from utils.saisie import ask_integer, ask_date
 
+
 class TournamentView:
 
     def ask_tournament_details(self):
@@ -7,7 +8,7 @@ class TournamentView:
         lieu = input("Lieu : ")
         date_de_debut = ask_date("Date de début (AAAA-MM-JJ) : ")
         date_de_fin = ask_date("Date de fin (AAAA-MM-JJ) : ",
-                                minimum=date_de_debut)
+                               minimum=date_de_debut)
         nombre_de_tours = ask_integer(
             "Nombre de tours (4 par défaut) : ", 4)
         description = input("Description : ")
@@ -59,7 +60,7 @@ class TournamentView:
         print(f"\nRésultats de {tour.nom_de_tour}")
         for match in tour.matchs:
             print(f"  {match.player1.nom} ({match.score1}) vs "
-                f"{match.player2.nom} ({match.score2})")
+                  f"{match.player2.nom} ({match.score2})")
 
     def display_ranking(self, ranking, title="Classement"):
         print(f"\n--- {title} ---")

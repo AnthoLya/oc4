@@ -29,7 +29,7 @@ def ask_identifiant(question):
     while True:
         saisie = input(question).strip()
         if re.fullmatch(r"[A-Za-z]{2}\d{5}", saisie):
-            return saisie
+            return saisie.upper()
         print("Identifiant invalide. Il doit comporter 2 lettres "
               "suivies de 5 chiffres (ex : AB12345).")
 

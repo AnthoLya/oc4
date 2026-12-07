@@ -1,48 +1,55 @@
 from models.tournament import Tournament
-from utils.stockage import charger_tournoi, lister_tournois
+from utils.stockage import load_tournament, list_tournaments
 
-class RapportManagementController:
-    def __init__(self, menu_view, rapport_view, joueurs_controller,
-                 tournois_controller):
+class ReportController:
+    def __init__(self, menu_view, report_view, player_controller,
+                 tournament_controller):
         self.menu_view = menu_view
-        self.rapport_view = rapport_view
-        self.joueurs_controller = joueurs_controller
-        self.tournois_controller = tournois_controller
+        self.report_view = report_view
+        self.player_controller = player_controller
+        self.tournament_controller = tournament_controller
 
-    def menu_rapports(self):
-        en_cours = True
-        while en_cours:
-            self.menu_view.afficher_menu_rapports()
-            choix = self.menu_view.demander_choix()
-            if choix == "1":
-                self.afficher_rapport_joueurs()
-            elif choix == "2":
-                self.afficher_rapport_tournois()
-            elif choix == "3":
-                self.afficher_rapport_detail_tournoi()
-            elif choix == "4":
-                en_cours = False
+    def report_menu(self):
+        is_running = True
+        while is_running:
+            self.menu_view.display_report_menu()
+            choice = self.menu_view.ask_user_choice()
+            if choice == "1":
+                self.display_player_report()
+            elif choice == "2":
+                self.display_tournament_report()
+            elif choice == "3":
+                self.display_tournament_details()
+            elif choice == "4":
+                is_running = False
             else:
-                self.menu_view.afficher_message("Choix invalide.")
+                self.menu_view.display_message(
+                    "Choix invalide."
+                )
 
-    def afficher_rapport_joueurs(self):
-        joueurs = sorted(self.joueurs_controller.joueurs,
-                         key=lambda j: (j.nom, j.prenom))
-        self.rapport_view.afficher_liste_joueurs(joueurs)
+    def manage_reports(self):
+        self.report_menu()
 
-    def _charger_tous_les_tournois(self):
-        return [Tournament.from_dict(charger_tournoi(nom))
-                for nom in lister_tournois()]
+    def display_player_report(self):
+        players = sorted(self.player_controller.players,
+                         key=lambda p: (p.nom, p.prenom))
+        self.report_view.display_player_list(players)
 
-    def afficher_rapport_tournois(self):
-        tournois = sorted(self._charger_tous_les_tournois(),
+    def _load_all_tournaments(self):
+        return [Tournament.from_dict(load_tournament(name))
+                for name in list_tournaments()]
+
+    def display_tournament_report(self):
+        tournaments = sorted(self._load_all_tournaments(),
                           key=lambda t: t.nom.lower())
-        self.rapport_view.afficher_liste_tournois(tournois)
+        self.report_view.display_tournament_list(tournaments)
 
-    def afficher_rapport_detail_tournoi(self):
-        tournois = self._charger_tous_les_tournois()
-        if not tournois:
-            self.menu_view.afficher_message("Aucun tournoi enregistré.")
+    def display_tournament_details(self):
+        tournaments = self._load_all_tournaments()
+        if not tournaments:
+            self.menu_view.display_message(
+                "Aucun tournoi enregistré."
+            )
             return
-        tournoi = self.rapport_view.choisir_tournoi(tournois)
-        self.rapport_view.afficher_detail_tournoi(tournoi)
+        tournament = self.report_view.choose_tournament(tournaments)
+        self.report_view.display_tournament_details(tournament)

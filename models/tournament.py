@@ -2,7 +2,7 @@ import random
 from datetime import date
 from datetime import datetime
 from models.tour import Tour
-from models.player import Joueur
+from models.player import Player
 from models.match import Match
 
 class Tournament:
@@ -15,46 +15,46 @@ class Tournament:
         self._nombre_de_tours = nombre_de_tours  # 4 par défaut
         self._tour_actuel = 0                 # aucun tour joué au départ
         self._tours = []                     # list[Tour]
-        self._joueurs = []                   # list[Joueur]
+        self._players = []                   # list[Player]
         self._description = description
 
-    def creer_tournoi(self):
+    def create_tournament(self):
         print(f"Tournoi créé : {self._nom_tournoi} à {self._lieu} "
               f"({self._nombre_de_tours} tours)")
 
-    def ajouter_joueur(self, joueur):
-        self._joueurs.append(joueur)
+    def add_player(self, player):
+        self._players.append(player)
 
     def calculer_scores(self):
         """Retourne un dict {identifiant du joueur: score total}."""
-        scores = {j.identifiant: 0.0 for j in self._joueurs}
+        scores = {j.identifiant: 0.0 for j in self._players}
         for tour in self._tours:
             for match in tour.matchs:
                 scores[match.joueur1.identifiant] += match.score1
                 scores[match.joueur2.identifiant] += match.score2
         return scores
 
-    def generer_paires(self):
+    def generate_pairs(self):
         """Crée le prochain Tour avec ses Matchs et l'ajoute au tournoi."""
         if self._tour_actuel >= self._nombre_de_tours:
             print("Le tournoi est terminé.")
             return None
 
-        joueurs = list(self._joueurs)  # copie, pour ne pas modifier l'original
+        players = list(self._players)  # copie, pour ne pas modifier l'original
         if self._tour_actuel == 0:
             # 1er tour : paires au hasard
-            random.shuffle(joueurs)
+            random.shuffle(players)
         else:
             # Tours suivants : on trie par score décroissant
             scores = self.calculer_scores()
-            random.shuffle(joueurs)  # départage les égalités au hasard
-            joueurs.sort(key=lambda j: scores[j.identifiant],
+            random.shuffle(players)  # départage les égalités au hasard
+            players.sort(key=lambda j: scores[j.identifiant],
                          reverse=True)
 
         # On associe les joueurs deux par deux
         matchs = []
-        for i in range(0, len(joueurs) - 1, 2):
-            matchs.append(Match(joueurs[i], joueurs[i + 1]))
+        for i in range(0, len(players) - 1, 2):
+            matchs.append(Match(players[i], players[i + 1]))
 
         self._tour_actuel += 1
         tour = Tour(f"Round {self._tour_actuel}", matchs)
@@ -70,7 +70,7 @@ class Tournament:
             "nombre_de_tours": self._nombre_de_tours,
             "tour_actuel": self._tour_actuel,
             "tours": [t.to_dict() for t in self._tours],
-            "joueurs": [j.to_dict() for j in self._joueurs],
+            "joueurs": [j.to_dict() for j in self._players],
             "description": self._description,
         }
 
@@ -86,13 +86,13 @@ class Tournament:
         )
         tournoi._tour_actuel = data["tour_actuel"]
         tournoi._tours = [Tour.from_dict(t) for t in data["tours"]]
-        tournoi._joueurs = [Joueur.from_dict(j) for j in data["joueurs"]]
+        tournoi._players = [Player.from_dict(j) for j in data["joueurs"]]
         return tournoi
 
 
     @property
-    def nom(self):
-        return self._nom
+    def nom_tournoi(self):
+        return self._nom_tournoi
 
     @property
     def lieu(self):
@@ -112,7 +112,7 @@ class Tournament:
 
     @property
     def joueurs(self):
-        return self._joueurs
+        return self._players
 
     @property
     def tours(self):

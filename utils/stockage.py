@@ -37,13 +37,13 @@ def sauvegarder_tournoi(tournoi_dict):
     _ecrire_json(chemin, tournoi_dict)
 
 
-def lister_tournois():
+def list_tournaments():
     if not os.path.isdir(DOSSIER_TOURNOIS):
         return []
     return sorted(f[:-5] for f in os.listdir(DOSSIER_TOURNOIS)
                   if f.endswith(".json"))
 
 
-def charger_tournoi(nom_fichier):
+def load_tournament(nom_fichier):
     chemin = os.path.join(DOSSIER_TOURNOIS, f"{nom_fichier}.json")
     return _lire_json(chemin)

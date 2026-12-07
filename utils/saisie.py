@@ -1,7 +1,7 @@
 from datetime import date
 
 
-def demander_entier(question, defaut):
+def ask_integer(question, defaut):
     while True:
         saisie = input(question)
         if saisie == "":
@@ -10,7 +10,7 @@ def demander_entier(question, defaut):
             return int(saisie)
         print("Veuillez entrer un nombre entier positif.")
 
-def demander_date(question, minimum=None):
+def ask_date(question, minimum=None):
     while True:
         saisie = input(question)
         try:

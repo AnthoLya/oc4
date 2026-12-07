@@ -1,7 +1,7 @@
 from datetime import date
 
 
-class Joueur:
+class Player:
     def __init__(self, nom, prenom, identifiant_national_d_echecs,
                  date_de_naissance):
         # Attributs privés (convention : un underscore)
@@ -10,14 +10,14 @@ class Joueur:
         self._identifiant_national_d_echecs = identifiant_national_d_echecs
         self._date_de_naissance = date_de_naissance  # objet datetime.date
 
-    def creer_joueur(self):
+    def create_player(self):
         print(f"Joueur créé : {self._nom} {self._prenom} "
               f"({self._identifiant_national_d_echecs})")
 
-    def ajouter_joueur_a_tournoi(self, tournoi):
-        tournoi.ajouter_joueur(self)
+    def add_player_to_tournament(self, tournament):
+        tournament.add_player(self)
         print(f"Joueur {self._nom} {self._prenom} ajouté au tournoi "
-              f"{tournoi.nom}.")
+              f"{tournament.nom}.")
 
 
     def to_dict(self):

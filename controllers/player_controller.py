@@ -1,44 +1,51 @@
-from models.player import Joueur
+from models.player import Player
 
 
-class PlayerManagementController:
+class PlayerController:
     def __init__(self, menu_view, player_view, tournament_controller):
         self.menu_view = menu_view
         self.player_view = player_view
         self.tournament_controller = tournament_controller
         self.players = []
 
-    def menu_joueurs(self):
-        en_cours = True
-        while en_cours:
-            self.menu_view.afficher_menu_joueurs()
-            choix = self.menu_view.demander_choix()
-            if choix == "1":
-                self.creer_joueur()
-            elif choix == "2":
-                self.menu_view.afficher_message("Bientôt disponible.")
-            elif choix == "3":
-                en_cours = False
+    def manage_players(self):
+        is_running = True
+        while is_running:
+            self.menu_view.display_player_menu()
+            choice = self.menu_view.ask_user_choice()
+            if choice == "1":
+                self.create_player()
+            elif choice == "2":
+                self.add_player_to_tournament()
+            elif choice == "3":
+                is_running = False
             else:
-                self.menu_view.afficher_message("Choix invalide.")
+                self.menu_view.display_message(
+                    "Choix invalide."
+                )
 
-    def creer_joueur(self):
+    def create_player(self):
         nom, prenom, identifiant, date_de_naissance = (
-            self.player_view.demander_infos_joueur())
-        joueur = Joueur(nom, prenom, identifiant, date_de_naissance)
-        self.players.append(joueur)
-        self.menu_view.afficher_message(f"Joueur {nom} {prenom} créé.")
+            self.player_view.ask_player_info())
+        player = Player(nom, prenom, identifiant, date_de_naissance)
+        self.players.append(player)
+        self.menu_view.display_message(
+            f"Joueur {nom} {prenom} créé."
+        )
 
-    def ajouter_joueur_a_tournoi(self, joueur, tournoi):
-        if not self.tournament_controller.verifier_tournoi_actif():
+    def add_player_to_tournament(self):
+        if not self.tournament_controller.check_active_tournament():
             return
-
-        joueur.ajouter_joueur_a_tournoi(tournoi)
-
-        if joueur not in self.players:
-            self.players.append(joueur)
-
-        if tournoi not in self.tournament_controller.tournois:
-            self.tournament_controller.tournois.append(tournoi)
-
-        self.tournament_controller.tournoi.ajouter_joueur(joueur)
+        tournament = self.tournament_controller.tournament
+        player = self.player_view.choose_player(self.players)
+        if player is None:
+            return
+        if player not in tournament.joueurs:
+            tournament.add_player(player)
+            self.menu_view.display_message(
+                f"Joueur {player.nom} ajouté au tournoi."
+            )
+        else:
+            self.menu_view.display_message(
+                "Ce joueur participe déjà au tournoi."
+            )

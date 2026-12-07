@@ -1,35 +1,38 @@
-from controllers.player_controller import PlayerManagementController
-from controllers.report_controller import RapportManagementController
-from controllers.tournament_controller import TournamentManager
+from controllers.player_controller import PlayerController
+from controllers.report_controller import ReportController
+from controllers.tournament_controller import TournamentController
 from views.player_view import PlayerView
 from views.menu_view import MenuView
-from views.report_view import RapportView
-from views.tournament_view import TournoiView
+from views.report_view import ReportView
+from views.tournament_view import TournamentView
 
 
 class Application:
     def __init__(self):
         self.menu_view = MenuView()
-        self.joueurs_controller = PlayerManagementController(
-            self.menu_view, PlayerView(), self)
-        self.tournois_controller = TournamentManager(
-            self.menu_view, TournoiView())
-        self.rapports_controller = RapportManagementController(
-            self.menu_view, RapportView(),
-            self.joueurs_controller, self.tournois_controller)
 
-    def lancer(self):
-        en_cours = True
-        while en_cours:
-            self.menu_view.afficher_menu_principal()
-            choix = self.menu_view.demander_choix()
-            if choix == "1":
-                self.tournois_controller.menu_tournois()
-            elif choix == "2":
-                self.joueurs_controller.menu_joueurs()
-            elif choix == "3":
-                self.rapports_controller.menu_rapports()
-            elif choix == "4":
-                en_cours = False
+        self.tournament_controller = TournamentController(
+            self.menu_view, TournamentView())
+        
+        self.player_controller = PlayerController(
+            self.menu_view, PlayerView(), self.tournament_controller)
+
+        self.report_controller = ReportController(
+            self.menu_view, ReportView(),
+            self.player_controller, self.tournament_controller)
+
+    def run(self):
+        is_running = True
+        while is_running:
+            self.menu_view.display_main_menu()
+            choice = self.menu_view.ask_user_choice()
+            if choice == "1":
+                self.tournament_controller.manage_tournaments()
+            elif choice == "2":
+                self.player_controller.manage_players()
+            elif choice == "3":
+                self.report_controller.manage_reports()
+            elif choice == "4":
+                is_running = False
             else:
-                self.menu_view.afficher_message("Choix invalide.")
+                self.menu_view.display_message("Choix invalide.")

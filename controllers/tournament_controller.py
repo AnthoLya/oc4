@@ -1,30 +1,31 @@
 from models.tournament import Tournament
 
-
-class TournamentManager:
+class TournamentController:
     def __init__(self, menu_view, tournament_view):
         self.menu_view = menu_view
         self.tournament_view = tournament_view
         self.tournament = None
 
-    def menu_tournois(self):
-        en_cours = True
-        while en_cours:
-            self.menu_view.afficher_menu_tournois()
-            choix = self.menu_view.demander_choix()
-            if choix == "1":
-                self.creer_tournoi()
-            elif choix == "2":
-                self.charger_tournoi()
-            elif choix == "3":
-                en_cours = False
+    def manage_tournaments(self):
+        is_running = True
+        while is_running:
+            self.menu_view.display_tournament_menu()
+            choice = self.menu_view.ask_user_choice()
+            if choice == "1":
+                self.create_tournament()
+            elif choice == "2":
+                self.load_tournament()
+            elif choice == "3":
+                is_running = False
             else:
-                self.menu_view.afficher_message("Choix invalide.")
+                self.menu_view.display_message(
+                    "Choix invalide."
+                )
 
-    def creer_tournoi(self):
+    def create_tournament(self):
         (nom, lieu, debut, fin,
          nombre_de_tours, description) = (
-            self.tournament_view.demander_informations_tournoi())
+            self.tournament_view.ask_tournament_details())
         self.tournament = Tournament(
             nom,
             lieu,
@@ -33,34 +34,19 @@ class TournamentManager:
             description,
             nombre_de_tours,
         )
-        self.menu_view.afficher_message(f"Tournoi « {nom} » créé.")
-        self.menu_joueurs()
+        self.menu_view.display_message(
+            f"Tournoi '{nom}' créé avec succès."
+        )
 
-    def verifier_tournoi_actif(self):
+    def check_active_tournament(self):
         if self.tournament is None:
-            self.menu_view.afficher_message(
+            self.menu_view.display_message(
                 "Vous devez d'abord créer ou charger un tournoi."
             )
             return False
-
         return True
 
-    def menu_joueurs(self):
-        en_cours = True
-        while en_cours:
-            self.menu_view.afficher_menu_joueurs()
-            choix = self.menu_view.demander_choix()
-            if choix == "1":
-                self.creer_joueur()
-            elif choix == "2":
-                self.ajouter_joueur_a_tournoi()
-            elif choix == "3":
-                en_cours = False
-            else:
-                self.menu_view.afficher_message(
-                    "Choix invalide."
-                )
-
-
-    def charger_tournoi(self):
-        self.menu_view.afficher_message("Bientôt disponible.")
+    def load_tournament(self):
+        self.menu_view.display_message(
+            "Bientôt disponible."
+        )

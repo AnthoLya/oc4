@@ -53,3 +53,15 @@ class TournamentView:
             if choix == "3":
                 return 0.5, 0.5
             print("Choix invalide.")
+
+    def display_round_scores(self, tour):
+        """Score de chaque match, à afficher après la saisie des résultats."""
+        print(f"\nRésultats de {tour.nom_de_tour}")
+        for match in tour.matchs:
+            print(f"  {match.player1.nom} ({match.score1}) vs "
+                f"{match.player2.nom} ({match.score2})")
+
+    def display_ranking(self, ranking, title="Classement"):
+        print(f"\n--- {title} ---")
+        for position, (player, score) in enumerate(ranking, start=1):
+            print(f"{position}. {player.nom} {player.prenom} : {score} pt(s)")

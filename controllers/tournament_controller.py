@@ -87,6 +87,11 @@ class TournamentController:
             match.definir_resultat(score1, score2)
         tour.terminer_tour()
         self.save_current()
+        self.tournament_view.display_round_scores(tour)
+        if len(self.tournament.tours) >= self.tournament.nombre_de_tours:
+            self.tournament_view.display_ranking(self.tournament.get_ranking(), "Classement final")
+        else:
+            self.tournament_view.display_ranking(self.tournament.get_ranking(), "Classement provisoire")
         self.menu_view.display_message(f"{tour.nom_de_tour} terminé.")
 
     def save_current(self):

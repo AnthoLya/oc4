@@ -68,7 +68,12 @@ class Tournament:
         tour = Tour(f"Round {self._tour_actuel}", matchs)
         self._tours.append(tour)
         return tour
-    
+
+    def get_ranking(self):
+        """Retourne une liste de (player, score) triée par score décroissant."""
+        scores = self.calculer_scores()
+        ranking = [(p, scores[p.identifiant]) for p in self._players]
+        return sorted(ranking, key=lambda item: (-item[1], item[0].nom, item[0].prenom))
     
     def to_dict(self):
         return {
@@ -126,3 +131,11 @@ class Tournament:
     @property
     def tours(self):
         return self._tours
+
+    @property
+    def tour_actuel(self):
+        return self._tour_actuel
+
+    @property
+    def nombre_de_tours(self):
+        return self._nombre_de_tours

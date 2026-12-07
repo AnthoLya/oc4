@@ -1,7 +1,4 @@
 class MenuView:
-    def __init__(self):
-        pass
-
     def display_main_menu(self):
         print("\n=== Gestionnaire de tournois d'échecs ===")
         print("1. Menu des tournois")
@@ -27,8 +24,10 @@ class MenuView:
         print("\n--- Menu des rapports ---")
         print("1. Liste des joueurs")
         print("2. Liste des tournois")
-        print("3. Détail d'un tournoi")
-        print("4. Retour")
+        print("3. Informations sur un tournoi")
+        print("4. Liste des joueurs d'un tournoi")
+        print("5. Liste des tours d'un tournoi")
+        print("6. Retour")
 
     def ask_user_choice(self):
         return input("Votre choix : ")

@@ -139,3 +139,11 @@ class Tournament:
     @property
     def nombre_de_tours(self):
         return self._nombre_de_tours
+
+    @property
+    def est_termine(self):
+        return (
+            self._tour_actuel >= self._nombre_de_tours
+            and bool(self._tours)
+            and self._tours[-1].tour_est_termine
+        )

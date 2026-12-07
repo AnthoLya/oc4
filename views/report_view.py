@@ -17,8 +17,10 @@ class ReportView:
             return
         print("\n--- Tournois ---")
         for tournoi in tournaments:
+            statut = "terminé" if tournoi.est_termine else "en cours"
             print(f"{tournoi.nom_tournoi} - {tournoi.lieu} "
-                  f"({tournoi.date_de_debut} au {tournoi.date_de_fin})")
+                  f"({tournoi.date_de_debut} au {tournoi.date_de_fin})"
+                  f" - {statut}")
 
     def choose_tournament(self, tournaments):
         print("\nTournois disponibles :")
@@ -31,33 +33,26 @@ class ReportView:
                 return tournaments[numero - 1]
             print("Ce numéro n'existe pas.")
 
-    def display_round_scores(self, tour):
-        """Score de chaque match, à afficher après la saisie des résultats."""
-        print(f"\nRésultats de {tour.nom_de_tour}")
-        for match in tour.matchs:
-            print(f"  {match.player1.nom} ({match.score1}) vs "
-                  f"{match.player2.nom} ({match.score2})")
-
-    def display_tournament_details(self, tournament):
+    def display_tournament_info(self, tournament):
         print(f"\n=== {tournament.nom_tournoi} ===")
         print(f"Lieu : {tournament.lieu}")
-        print(f"Du {tournament.date_de_debut} au {tournament.date_de_fin}")
+        print(f"Du {tournament.date_de_debut} "
+              f"au {tournament.date_de_fin}")
         print(f"Description : {tournament.description}")
-        print("\nJoueurs :")
-        players = sorted(tournament.players,
-                         key=lambda p: (p.nom, p.prenom))
-        for player in players:
-            print(f"  - {player.nom} {player.prenom}")
+
+    def display_rounds(self, tournament):
+        print(f"\n=== Tours de {tournament.nom_tournoi} ===")
+        if not tournament.tours:
+            print("Aucun tour généré.")
+            return
         for tour in tournament.tours:
             debut = tour.date_et_heure_debut.strftime("%d/%m/%Y %H:%M")
             fin = (tour.date_et_heure_fin.strftime("%d/%m/%Y %H:%M")
                    if tour.date_et_heure_fin else "en cours")
-            print(f"\n{tour.nom_de_tour} (début : {debut} / fin : {fin})")
+            print(f"\n{tour.nom_de_tour} "
+                  f"(début : {debut} / fin : {fin})")
             for match in tour.matchs:
                 score1 = match.score1 if match.score1 is not None else "-"
                 score2 = match.score2 if match.score2 is not None else "-"
                 print(f"  {match.player1.nom} ({score1}) vs "
                       f"{match.player2.nom} ({score2})")
-        print("\nClassement :")
-        for position, (player, score) in enumerate(tournament.get_ranking(), start=1):
-            print(f"  {position}. {player.nom} {player.prenom} : {score} pt(s)")

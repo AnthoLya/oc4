@@ -6,9 +6,9 @@ class ReportView:
             print("Aucun joueur enregistré.")
             return
         print("\n--- Joueurs (ordre alphabétique) ---")
-        for joueur in players:
-            print(f"{joueur.nom} {joueur.prenom} "
-                  f"({joueur.identifiant})")
+        for player in players:
+            print(f"{player.nom} {player.prenom} "
+                  f"({player.identifiant})")
 
     def display_tournament_list(self, tournaments):
         if not tournaments:
@@ -16,27 +16,28 @@ class ReportView:
             return
         print("\n--- Tournois ---")
         for tournoi in tournaments:
-            print(f"{tournoi.nom} - {tournoi.lieu} "
+            print(f"{tournoi.nom_tournoi} - {tournoi.lieu} "
                   f"({tournoi.date_de_debut} au {tournoi.date_de_fin})")
 
     def choose_tournament(self, tournaments):
         print("\nTournois disponibles :")
         for numero, tournoi in enumerate(tournaments, start=1):
-            print(f"{numero}. {tournoi.nom}")
+            print(f"{numero}. {tournoi.nom_tournoi} - {tournoi.lieu} "
+                  f"({tournoi.date_de_debut} au {tournoi.date_de_fin})")
         while True:
             numero = ask_integer("Numéro du tournoi : ", defaut=0)
-            if numero <= len(tournaments):
+            if 1 <= numero <= len(tournaments):
                 return tournaments[numero - 1]
             print("Ce numéro n'existe pas.")
 
     def display_tournament_details(self, tournament):
-        print(f"\n=== {tournament.nom} ===")
+        print(f"\n=== {tournament.nom_tournoi} ===")
         print(f"Lieu : {tournament.lieu}")
         print(f"Du {tournament.date_de_debut} au {tournament.date_de_fin}")
         print(f"Description : {tournament.description}")
         print("\nJoueurs :")
         players = sorted(tournament.players,
-                         key=lambda j: (j.nom, j.prenom))
+                         key=lambda p: (p.nom, p.prenom))
         for player in players:
             print(f"  - {player.nom} {player.prenom}")
         for tour in tournament.tours:

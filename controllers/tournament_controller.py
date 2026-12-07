@@ -1,10 +1,16 @@
 from models.tournament import Tournament
+from utils.stockage import load_tournaments, save_tournaments
+
 
 class TournamentController:
+
     def __init__(self, menu_view, tournament_view):
         self.menu_view = menu_view
         self.tournament_view = tournament_view
-        self.tournament = None
+        self.tournaments = [
+            Tournament.from_dict(d) for d in load_tournaments()
+        ]
+        self.tournament = None  # tournoi actif
 
     def manage_tournaments(self):
         is_running = True
@@ -18,22 +24,17 @@ class TournamentController:
             elif choice == "3":
                 is_running = False
             else:
-                self.menu_view.display_message(
-                    "Choix invalide."
-                )
+                self.menu_view.display_message("Choix invalide.")
 
     def create_tournament(self):
         (nom, lieu, debut, fin,
          nombre_de_tours, description) = (
             self.tournament_view.ask_tournament_details())
         self.tournament = Tournament(
-            nom,
-            lieu,
-            debut,
-            fin,
-            description,
-            nombre_de_tours,
+            nom, lieu, debut, fin, description, nombre_de_tours
         )
+        self.tournaments.append(self.tournament)
+        self.save_all()
         self.menu_view.display_message(
             f"Tournoi '{nom}' créé avec succès."
         )
@@ -47,6 +48,16 @@ class TournamentController:
         return True
 
     def load_tournament(self):
+        if not self.tournaments:
+            self.menu_view.display_message("Aucun tournoi enregistré.")
+            return
+        chosen = self.tournament_view.choose_tournament(self.tournaments)
+        if chosen is None:
+            return
+        self.tournament = chosen
         self.menu_view.display_message(
-            "Bientôt disponible."
+            f"Tournoi '{chosen.nom_tournoi}' chargé avec succès."
         )
+
+    def save_all(self):
+        save_tournaments([t.to_dict() for t in self.tournaments])

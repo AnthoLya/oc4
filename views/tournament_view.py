@@ -13,4 +13,23 @@ class TournamentView:
         description = input("Description : ")
         return (nom_tournoi, lieu, date_de_debut, date_de_fin,
                 nombre_de_tours, description)
-    
+
+    def display_tournament_list(self, tournaments):
+        if not tournaments:
+            print("Aucun tournoi enregistré.")
+            return
+        print("\n--- Tournois ---")
+        for tournoi in tournaments:
+            print(f"{tournoi.nom_tournoi} - {tournoi.lieu} "
+                  f"({tournoi.date_de_debut} au {tournoi.date_de_fin})")
+
+    def choose_tournament(self, tournaments):
+        print("\nTournois disponibles :")
+        for numero, tournoi in enumerate(tournaments, start=1):
+            print(f"{numero}. {tournoi.nom_tournoi} - {tournoi.lieu} "
+                  f"({tournoi.date_de_debut} au {tournoi.date_de_fin})")
+        while True:
+            numero = ask_integer("Numéro du tournoi : ", defaut=0)
+            if 1 <= numero <= len(tournaments):
+                return tournaments[numero - 1]
+            print("Ce numéro n'existe pas.")

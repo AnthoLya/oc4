@@ -1,49 +1,34 @@
 import json
 import os
 
-DOSSIER_DATA = "data"
-FICHIER_JOUEURS = os.path.join(DOSSIER_DATA, "joueurs.json")
-DOSSIER_TOURNOIS = os.path.join(DOSSIER_DATA, "tournois")
+FICHIER_JOUEURS = "data/joueurs.json"
+FICHIER_TOURNOIS = "data/tournois.json"
 
 
-def _ecrire_json(chemin, donnees):
+def _lire(chemin):
+    if not os.path.exists(chemin):
+        return []
+    with open(chemin, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def _ecrire(chemin, donnees):
     os.makedirs(os.path.dirname(chemin), exist_ok=True)
-    with open(chemin, "w", encoding="utf-8") as fichier:
-        json.dump(donnees, fichier, indent=4, ensure_ascii=False)
+    with open(chemin, "w", encoding="utf-8") as f:
+        json.dump(donnees, f, ensure_ascii=False, indent=4)
 
 
-def _lire_json(chemin):
-    with open(chemin, "r", encoding="utf-8") as fichier:
-        return json.load(fichier)
+def load_players():
+    return _lire(FICHIER_JOUEURS)
 
 
-def sauvegarder_joueurs(joueurs_dicts):
-    _ecrire_json(FICHIER_JOUEURS, joueurs_dicts)
+def save_players(donnees):
+    _ecrire(FICHIER_JOUEURS, donnees)
 
 
-def charger_joueurs():
-    if not os.path.exists(FICHIER_JOUEURS):
-        return []
-    return _lire_json(FICHIER_JOUEURS)
+def load_tournaments():
+    return _lire(FICHIER_TOURNOIS)
 
 
-def _nom_fichier(nom):
-    return "".join(c if c.isalnum() else "_" for c in nom.lower())
-
-
-def sauvegarder_tournoi(tournoi_dict):
-    nom = _nom_fichier(tournoi_dict["nom"])
-    chemin = os.path.join(DOSSIER_TOURNOIS, f"{nom}.json")
-    _ecrire_json(chemin, tournoi_dict)
-
-
-def list_tournaments():
-    if not os.path.isdir(DOSSIER_TOURNOIS):
-        return []
-    return sorted(f[:-5] for f in os.listdir(DOSSIER_TOURNOIS)
-                  if f.endswith(".json"))
-
-
-def load_tournament(nom_fichier):
-    chemin = os.path.join(DOSSIER_TOURNOIS, f"{nom_fichier}.json")
-    return _lire_json(chemin)
+def save_tournaments(donnees):
+    _ecrire(FICHIER_TOURNOIS, donnees)

@@ -39,3 +39,12 @@ class Tour:
     @property
     def nom_de_tour(self):
         return self._nom_de_tour
+
+    @property
+    def date_et_heure_debut(self):
+        return self._date_et_heure_debut
+
+    @property
+    def date_et_heure_fin(self):
+        return self._date_et_heure_fin
+    

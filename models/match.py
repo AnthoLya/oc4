@@ -22,7 +22,7 @@ class Match:
             "score1": self._score1,
             "score2": self._score2,
         }
-
+    
     @classmethod
     def from_dict(cls, data):
         return cls(

@@ -1,5 +1,5 @@
 from models.tournament import Tournament
-from utils.stockage import load_tournament, list_tournaments
+from utils.stockage import load_players, load_tournaments
 
 class ReportController:
     def __init__(self, menu_view, report_view, player_controller,
@@ -36,12 +36,11 @@ class ReportController:
         self.report_view.display_player_list(players)
 
     def _load_all_tournaments(self):
-        return [Tournament.from_dict(load_tournament(name))
-                for name in list_tournaments()]
+        return [Tournament.from_dict(d) for d in load_tournaments()]
 
     def display_tournament_report(self):
         tournaments = sorted(self._load_all_tournaments(),
-                          key=lambda t: t.nom.lower())
+                          key=lambda t: t.nom_tournoi.lower())
         self.report_view.display_tournament_list(tournaments)
 
     def display_tournament_details(self):

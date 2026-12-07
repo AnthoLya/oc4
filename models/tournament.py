@@ -1,6 +1,5 @@
 import random
 from datetime import date
-from datetime import datetime
 from models.tour import Tour
 from models.player import Player
 from models.match import Match
@@ -30,12 +29,17 @@ class Tournament:
         scores = {j.identifiant: 0.0 for j in self._players}
         for tour in self._tours:
             for match in tour.matchs:
-                scores[match.joueur1.identifiant] += match.score1
-                scores[match.joueur2.identifiant] += match.score2
+                scores[match.player1.identifiant] += match.score1
+                scores[match.player2.identifiant] += match.score2
         return scores
+
 
     def generate_pairs(self):
         """Crée le prochain Tour avec ses Matchs et l'ajoute au tournoi."""
+        if len(self._players) < 2 or len(self._players) % 2 != 0:
+            print("Il faut un nombre pair de joueurs (minimum 2).")
+            return None
+        
         if self._tour_actuel >= self._nombre_de_tours:
             print("Le tournoi est terminé.")
             return None
@@ -60,7 +64,8 @@ class Tournament:
         tour = Tour(f"Round {self._tour_actuel}", matchs)
         self._tours.append(tour)
         return tour
-
+    
+    
     def to_dict(self):
         return {
             "nom_tournoi": self._nom_tournoi,
@@ -111,7 +116,7 @@ class Tournament:
         return self._description
 
     @property
-    def joueurs(self):
+    def players(self):
         return self._players
 
     @property

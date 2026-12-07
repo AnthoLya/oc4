@@ -1,4 +1,5 @@
 from datetime import date
+import re
 
 
 def ask_integer(question, defaut):
@@ -23,3 +24,18 @@ def ask_date(question, minimum=None):
                   f"{minimum.isoformat()}.")
             continue
         return resultat
+
+def ask_identifiant(question):
+    while True:
+        saisie = input(question).strip()
+        if re.fullmatch(r"[A-Za-z]{2}\d{5}", saisie):
+            return saisie
+        print("Identifiant invalide. Il doit comporter 2 lettres "
+              "suivies de 5 chiffres (ex : AB12345).")
+
+def ask_texte(question):
+    while True:
+        saisie = input(question).strip()
+        if saisie:
+            return saisie
+        print("Ce champ ne peut pas être vide.")

@@ -7,7 +7,7 @@ class Player:
         # Attributs privés (convention : un underscore)
         self._nom = nom
         self._prenom = prenom
-        self._identifiant_national_d_echecs = identifiant_national_d_echecs
+        self._identifiant_national_d_echecs = identifiant_national_d_echecs #Type AB12345
         self._date_de_naissance = date_de_naissance  # objet datetime.date
 
     def create_player(self):

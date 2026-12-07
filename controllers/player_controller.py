@@ -3,10 +3,9 @@ from utils import stockage
 
 
 class PlayerController:
-    def __init__(self, menu_view, player_view, tournament_controller):
+    def __init__(self, menu_view, player_view):
         self.menu_view = menu_view
         self.player_view = player_view
-        self.tournament_controller = tournament_controller
         self.utils = stockage
         self.players = [Player.from_dict(p) for p in self.utils.load_players()]
 
@@ -18,8 +17,6 @@ class PlayerController:
             if choice == "1":
                 self.create_player()
             elif choice == "2":
-                self.add_player_to_tournament()
-            elif choice == "3":
                 is_running = False
             else:
                 self.menu_view.display_message(
@@ -35,21 +32,3 @@ class PlayerController:
             f"Joueur {nom} {prenom} créé."
         )
         self.utils.save_players([p.to_dict() for p in self.players])
-
-    def add_player_to_tournament(self):
-        if not self.tournament_controller.check_active_tournament():
-            return
-        tournament = self.tournament_controller.tournament
-        player = self.player_view.choose_player(self.players)
-        if player is None:
-            return
-        if all(p.identifiant != player.identifiant for p in tournament.players):
-            tournament.add_player(player)
-            self.menu_view.display_message(
-                f"Joueur {player.nom} ajouté au tournoi."
-            )
-        else:
-            self.menu_view.display_message(
-                "Ce joueur participe déjà au tournoi."
-            )
-        self.tournament_controller.save_current()

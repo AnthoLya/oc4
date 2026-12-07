@@ -11,11 +11,12 @@ class Application:
     def __init__(self):
         self.menu_view = MenuView()
 
-        self.tournament_controller = TournamentController(
-            self.menu_view, TournamentView())
-
         self.player_controller = PlayerController(
-            self.menu_view, PlayerView(), self.tournament_controller)
+            self.menu_view, PlayerView())
+
+        self.tournament_controller = TournamentController(
+            self.menu_view, TournamentView(),
+            self.player_controller.players)
 
         self.report_controller = ReportController(
             self.menu_view, ReportView(),

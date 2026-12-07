@@ -13,15 +13,15 @@ class MenuView:
         print("\n--- Menu des tournois ---")
         print("1. Créer un tournoi")
         print("2. Charger un tournoi")
-        print("3. Generer le tour suivant")
-        print("4. Saisir les résultats du tour")
-        print("5. Retour")
+        print("3. Ajouter un joueur au tournoi")
+        print("4. Generer le tour suivant")
+        print("5. Saisir les résultats du tour")
+        print("6. Retour")
 
     def display_player_menu(self):
         print("\n--- Menu des joueurs ---")
         print("1. Créer un joueur")
-        print("2. Ajouter joueur à un tournoi")
-        print("3. Retour")
+        print("2. Retour")
 
     def display_report_menu(self):
         print("\n--- Menu des rapports ---")

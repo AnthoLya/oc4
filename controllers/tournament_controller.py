@@ -4,9 +4,10 @@ from utils.stockage import load_tournaments, save_tournament
 
 class TournamentController:
 
-    def __init__(self, menu_view, tournament_view):
+    def __init__(self, menu_view, tournament_view, players):
         self.menu_view = menu_view
         self.tournament_view = tournament_view
+        self.players = players
         self.tournaments = [
             Tournament.from_dict(d) for d in load_tournaments()
         ]
@@ -22,10 +23,12 @@ class TournamentController:
             elif choice == "2":
                 self.load_tournament()
             elif choice == "3":
-                self.generate_round()
+                self.add_player_to_tournament()
             elif choice == "4":
-                self.enter_results()
+                self.generate_round()
             elif choice == "5":
+                self.enter_results()
+            elif choice == "6":
                 is_running = False
             else:
                 self.menu_view.display_message("Choix invalide.")
@@ -61,6 +64,32 @@ class TournamentController:
         self.tournament = chosen
         self.menu_view.display_message(
             f"Tournoi '{chosen.nom_tournoi}' chargé avec succès."
+        )
+
+    def add_player_to_tournament(self):
+        if not self.check_active_tournament():
+            return
+        if self.tournament.tours:
+            self.menu_view.display_message(
+                "Le tournoi a déjà commencé : inscriptions fermées."
+            )
+            return
+        player = self.tournament_view.choose_player(self.players)
+        if player is None:
+            return
+        deja_inscrit = any(
+            p.identifiant == player.identifiant
+            for p in self.tournament.players
+        )
+        if deja_inscrit:
+            self.menu_view.display_message(
+                "Ce joueur participe déjà au tournoi."
+            )
+            return
+        self.tournament.add_player(player)
+        self.save_current()
+        self.menu_view.display_message(
+            f"Joueur {player.nom} ajouté au tournoi."
         )
 
     def generate_round(self):

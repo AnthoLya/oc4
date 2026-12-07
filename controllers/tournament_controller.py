@@ -1,5 +1,5 @@
 from models.tournament import Tournament
-from utils.stockage import load_tournaments, save_tournaments
+from utils.stockage import load_tournaments, save_tournaments, save_tournament
 
 
 class TournamentController:
@@ -34,7 +34,7 @@ class TournamentController:
             nom, lieu, debut, fin, description, nombre_de_tours
         )
         self.tournaments.append(self.tournament)
-        self.save_all()
+        self.save_current()
         self.menu_view.display_message(
             f"Tournoi '{nom}' créé avec succès."
         )
@@ -59,5 +59,6 @@ class TournamentController:
             f"Tournoi '{chosen.nom_tournoi}' chargé avec succès."
         )
 
-    def save_all(self):
-        save_tournaments([t.to_dict() for t in self.tournaments])
+    def save_current(self):
+        if self.tournament is not None:
+            save_tournament(self.tournament.to_dict())

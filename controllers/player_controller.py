@@ -53,5 +53,5 @@ class PlayerController:
             self.menu_view.display_message(
                 "Ce joueur participe déjà au tournoi."
             )
-        self.tournament_controller.save_all()
+        self.tournament_controller.save_current()
      

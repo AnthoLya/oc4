@@ -9,20 +9,20 @@ from views.tournoi_view import TournoiView
 
 class Application:
     def __init__(self):
-        self.menu_vue = MenuView()
+        self.menu_view = MenuView()
         self.joueurs_controller = PlayerManagementController(
-            self.menu_vue, JoueurView())
+            self.menu_view, JoueurView())
         self.tournois_controller = TournamentManager(
-            self.menu_vue, TournoiView())
+            self.menu_view, TournoiView())
         self.rapports_controller = RapportManagementController(
-            self.menu_vue, RapportView(),
+            self.menu_view, RapportView(),
             self.joueurs_controller, self.tournois_controller)
 
     def lancer(self):
         en_cours = True
         while en_cours:
-            self.menu_vue.afficher_menu_principal()
-            choix = self.menu_vue.demander_choix()
+            self.menu_view.afficher_menu_principal()
+            choix = self.menu_view.demander_choix()
             if choix == "1":
                 self.tournois_controller.menu_tournois()
             elif choix == "2":
@@ -32,4 +32,4 @@ class Application:
             elif choix == "4":
                 en_cours = False
             else:
-                self.menu_vue.afficher_message("Choix invalide.")
+                self.menu_view.afficher_message("Choix invalide.")

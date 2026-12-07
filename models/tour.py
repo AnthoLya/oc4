@@ -47,4 +47,8 @@ class Tour:
     @property
     def date_et_heure_fin(self):
         return self._date_et_heure_fin
+
+    @property
+    def tour_est_termine(self):
+        return self._date_et_heure_fin is not None
     

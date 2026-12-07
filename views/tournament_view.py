@@ -33,3 +33,23 @@ class TournamentView:
             if 1 <= numero <= len(tournaments):
                 return tournaments[numero - 1]
             print("Ce numéro n'existe pas.")
+
+    def display_round(self, tour):
+        print(f"\n{tour.nom_de_tour}")
+        for match in tour.matchs:
+            print(f"  {match.player1.nom} vs {match.player2.nom}")
+
+    def ask_match_result(self, match):
+        print(f"\n{match.player1.nom} vs {match.player2.nom}")
+        print("1. Victoire de", match.player1.nom)
+        print("2. Victoire de", match.player2.nom)
+        print("3. Match nul")
+        while True:
+            choix = input("Résultat : ").strip()
+            if choix == "1":
+                return 1.0, 0.0
+            if choix == "2":
+                return 0.0, 1.0
+            if choix == "3":
+                return 0.5, 0.5
+            print("Choix invalide.")

@@ -22,9 +22,14 @@ class TournamentController:
             elif choice == "2":
                 self.load_tournament()
             elif choice == "3":
+                self.generate_round()
+            elif choice == "4":
+                self.enter_results()
+            elif choice == "5":
                 is_running = False
             else:
                 self.menu_view.display_message("Choix invalide.")
+            
 
     def create_tournament(self):
         (nom, lieu, debut, fin,
@@ -58,6 +63,31 @@ class TournamentController:
         self.menu_view.display_message(
             f"Tournoi '{chosen.nom_tournoi}' chargé avec succès."
         )
+   
+    def generate_round(self):
+        if not self.check_active_tournament():
+            return
+        try:
+            tour = self.tournament.generate_pairs()
+        except ValueError as erreur:
+            self.menu_view.display_message(str(erreur))
+            return
+        self.save_current()
+        self.tournament_view.display_round(tour)
+
+    def enter_results(self):
+        if not self.check_active_tournament():
+            return
+        if not self.tournament.tours or self.tournament.tours[-1].tour_est_termine:
+            self.menu_view.display_message("Aucun tour en cours : générez d'abord un tour.")
+            return
+        tour = self.tournament.tours[-1]
+        for match in tour.matchs:
+            score1, score2 = self.tournament_view.ask_match_result(match)
+            match.definir_resultat(score1, score2)
+        tour.terminer_tour()
+        self.save_current()
+        self.menu_view.display_message(f"{tour.nom_de_tour} terminé.")
 
     def save_current(self):
         if self.tournament is not None:

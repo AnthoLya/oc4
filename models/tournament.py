@@ -33,32 +33,36 @@ class Tournament:
                 scores[match.player2.identifiant] += match.score2
         return scores
 
+    def _player_has_already_played(self, player_a, player_b):
+        pair = {player_a.identifiant, player_b.identifiant}
+        for tour in self._tours:
+            for match in tour.matchs:
+                if {match.player1.identifiant, match.player2.identifiant} == pair:
+                    return True
+        return False
 
     def generate_pairs(self):
-        """Crée le prochain Tour avec ses Matchs et l'ajoute au tournoi."""
-        if len(self._players) < 2 or len(self._players) % 2 != 0:
-            print("Il faut un nombre pair de joueurs (minimum 2).")
-            return None
-        
+        """Crée le prochain Tour. Lève ValueError si c'est impossible."""
         if self._tour_actuel >= self._nombre_de_tours:
-            print("Le tournoi est terminé.")
-            return None
+            raise ValueError("Le tournoi est terminé.")
+        if len(self._players) < 2 or len(self._players) % 2 != 0:
+            raise ValueError("Il faut un nombre pair de joueurs (minimum 2).")
+        if self._tours and not self._tours[-1].tour_est_termine:
+            raise ValueError("Saisissez d'abord les résultats du tour en cours.")
 
-        players = list(self._players)  # copie, pour ne pas modifier l'original
-        if self._tour_actuel == 0:
-            # 1er tour : paires au hasard
-            random.shuffle(players)
-        else:
-            # Tours suivants : on trie par score décroissant
+        players = list(self._players)
+        random.shuffle(players)  # départage aléatoire des égalités
+        if self._tour_actuel > 0:
             scores = self.calculer_scores()
-            random.shuffle(players)  # départage les égalités au hasard
-            players.sort(key=lambda j: scores[j.identifiant],
-                         reverse=True)
+            players.sort(key=lambda j: scores[j.identifiant], reverse=True)
 
-        # On associe les joueurs deux par deux
         matchs = []
-        for i in range(0, len(players) - 1, 2):
-            matchs.append(Match(players[i], players[i + 1]))
+        while players:
+            player1 = players.pop(0)
+            opponent = next((p for p in players
+                            if not self._player_has_already_played(player1, p)), players[0])
+            players.remove(opponent)
+            matchs.append(Match(player1, opponent))
 
         self._tour_actuel += 1
         tour = Tour(f"Round {self._tour_actuel}", matchs)

@@ -1,35 +1,35 @@
-from utils.saisie import demander_entier, demander_date
-
-
 class MenuView:
+    def __init__(self):
+        pass
+    
     def afficher_menu_principal(self):
         print("\n=== Gestionnaire de tournois d'échecs ===")
+        print("1. Menu des tournois")
+        print("2. Menu des joueurs")
+        print("3. Menu des rapports")
+        print("4. Quitter")
+
+    def afficher_menu_tournois(self):
+        print("\n--- Menu des tournois ---")
         print("1. Créer un tournoi")
-        print("2. Créer un joueur")
-        print("3. Quitter")
+        print("2. Charger un tournoi")
+        print("3. Retour")
+
+    def afficher_menu_joueurs(self):
+        print("\n--- Menu des joueurs ---")
+        print("1. Créer un joueur")
+        print("2. Charger des joueurs")
+        print("3. Retour")
+
+    def afficher_menu_rapports(self):
+        print("\n--- Menu des rapports ---")
+        print("1. Liste des joueurs")
+        print("2. Liste des tournois")
+        print("3. Détail d'un tournoi")
+        print("4. Retour")
 
     def demander_choix(self):
         return input("Votre choix : ")
 
     def afficher_message(self, message):
         print(message)
-
-    def demander_informations_tournoi(self):
-        nom_tournoi = input("Nom du tournoi : ")
-        lieu = input("Lieu : ")
-        date_de_debut = demander_date("Date de début (AAAA-MM-JJ) : ")
-        date_de_fin = demander_date("Date de fin (AAAA-MM-JJ) : ",
-                                    minimum=date_de_debut)
-        nombre_de_tours = demander_entier(
-            "Nombre de tours (4 par défaut) : ", 4)
-        description = input("Description : ")
-        return (nom_tournoi, lieu, date_de_debut, date_de_fin,
-                nombre_de_tours, description)
-
-    def demander_infos_joueur(self):
-        nom = input("Nom : ")
-        prenom = input("Prénom : ")
-        identifiant = input("Identifiant national d'échecs : ")
-        date_de_naissance = demander_date(
-            "Date de naissance (AAAA-MM-JJ) : ")
-        return nom, prenom, identifiant, date_de_naissance

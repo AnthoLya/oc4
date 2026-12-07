@@ -1,45 +1,35 @@
-from models.tournoi import Tournoi
+from controllers.player_management import PlayerManagementController
+from controllers.rapport_management import RapportManagementController
+from controllers.tournament_manager import TournamentManager
+from views.joueur_view import JoueurView
 from views.menu_view import MenuView
-from models.joueur import Joueur
+from views.rapport_view import RapportView
+from views.tournoi_view import TournoiView
 
 
 class Application:
     def __init__(self):
-        self.vue = MenuView()
-        self.tournoi = None
-        self.joueurs = []
+        self.menu_vue = MenuView()
+        self.joueurs_controller = PlayerManagementController(
+            self.menu_vue, JoueurView())
+        self.tournois_controller = TournamentManager(
+            self.menu_vue, TournoiView())
+        self.rapports_controller = RapportManagementController(
+            self.menu_vue, RapportView(),
+            self.joueurs_controller, self.tournois_controller)
 
     def lancer(self):
         en_cours = True
         while en_cours:
-            self.vue.afficher_menu_principal()
-            choix = self.vue.demander_choix()
+            self.menu_vue.afficher_menu_principal()
+            choix = self.menu_vue.demander_choix()
             if choix == "1":
-                self.creer_tournoi()
+                self.tournois_controller.menu_tournois()
             elif choix == "2":
-                self.creer_joueur()                
+                self.joueurs_controller.menu_joueurs()
             elif choix == "3":
+                self.rapports_controller.menu_rapports()
+            elif choix == "4":
                 en_cours = False
             else:
-                self.vue.afficher_message("Choix invalide.")
-
-    def creer_tournoi(self):
-        (nom, lieu, debut, fin,
-         nombre_de_tours, description) = (
-            self.vue.demander_informations_tournoi())
-        self.tournoi = Tournoi(
-            nom,
-            lieu,
-            debut,
-            fin,
-            description,
-            nombre_de_tours,
-        )
-        self.vue.afficher_message(f"Tournoi « {nom} » créé.")
-
-    def creer_joueur(self):
-        nom, prenom, identifiant, date_de_naissance = (
-            self.vue.demander_infos_joueur())
-        joueur = Joueur(nom, prenom, identifiant, date_de_naissance)
-        self.joueurs.append(joueur)
-        self.vue.afficher_message(f"Joueur {nom} {prenom} créé.")
+                self.menu_vue.afficher_message("Choix invalide.")

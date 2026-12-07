@@ -88,3 +88,32 @@ class Tournoi:
         tournoi._tours = [Tour.from_dict(t) for t in data["tours"]]
         tournoi._joueurs = [Joueur.from_dict(j) for j in data["joueurs"]]
         return tournoi
+
+
+    @property
+    def nom(self):
+        return self._nom
+
+    @property
+    def lieu(self):
+        return self._lieu
+
+    @property
+    def date_de_debut(self):
+        return self._date_de_debut
+
+    @property
+    def date_de_fin(self):
+        return self._date_de_fin
+
+    @property
+    def description(self):
+        return self._description
+
+    @property
+    def joueurs(self):
+        return self._joueurs
+
+    @property
+    def tours(self):
+        return self._tours

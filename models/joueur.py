@@ -34,7 +34,11 @@ class Joueur:
     @property #equivalent a un getter (def get_nom(self): return self._nom)
     def nom(self):
         return self._nom
-
+    
+    @property
+    def prenom(self):
+        return self._prenom
+    
     @property
     def identifiant(self):
         return self._identifiant_national_d_echecs

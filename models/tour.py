@@ -35,3 +35,7 @@ class Tour:
     @property
     def matchs(self):
         return self._matchs
+    
+    @property
+    def nom_de_tour(self):
+        return self._nom_de_tour

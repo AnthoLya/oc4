@@ -36,23 +36,23 @@ class TournamentView:
             print("Ce numéro n'existe pas.")
 
     def choose_player(self, players):
-            if not players:
-                print("Aucun joueur disponible.")
-                return None
-            print("\n--- Choisir un joueur ---")
-            for index, player in enumerate(players, start=1):
-                print(f"{index}. {player.nom} {player.prenom}")
-            choice = input("Votre choix (numéro) : ")
-            try:
-                choice_index = int(choice) - 1
-                if 0 <= choice_index < len(players):
-                    return players[choice_index]
-                else:
-                    print("Choix invalide.")
-                    return None
-            except ValueError:
+        if not players:
+            print("Aucun joueur disponible.")
+            return None
+        print("\n--- Choisir un joueur ---")
+        for index, player in enumerate(players, start=1):
+            print(f"{index}. {player.nom} {player.prenom}")
+        choice = input("Votre choix (numéro) : ")
+        try:
+            choice_index = int(choice) - 1
+            if 0 <= choice_index < len(players):
+                return players[choice_index]
+            else:
                 print("Choix invalide.")
                 return None
+        except ValueError:
+            print("Choix invalide.")
+            return None
 
     def display_round(self, tour):
         print(f"\n{tour.nom_de_tour}")

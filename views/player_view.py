@@ -12,4 +12,3 @@ class PlayerView:
         date_de_naissance = ask_date(
             "Date de naissance (AAAA-MM-JJ) : ")
         return nom, prenom, identifiant, date_de_naissance
-

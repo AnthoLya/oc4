@@ -1,8 +1,8 @@
 from utils.saisie import demander_date
 
-class JoueurView:
+class PlayerView:
     def __init__(self):
-        pass
+        pass        
 
     def demander_infos_joueur(self):
         nom = input("Nom : ")

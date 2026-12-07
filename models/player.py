@@ -14,6 +14,12 @@ class Joueur:
         print(f"Joueur créé : {self._nom} {self._prenom} "
               f"({self._identifiant_national_d_echecs})")
 
+    def ajouter_joueur_a_tournoi(self, tournoi):
+        tournoi.ajouter_joueur(self)
+        print(f"Joueur {self._nom} {self._prenom} ajouté au tournoi "
+              f"{tournoi.nom}.")
+
+
     def to_dict(self):
         return {
             "nom": self._nom,

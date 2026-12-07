@@ -18,7 +18,7 @@ class MenuView:
     def afficher_menu_joueurs(self):
         print("\n--- Menu des joueurs ---")
         print("1. Créer un joueur")
-        print("2. Charger des joueurs")
+        print("2. Ajouter joueur à un tournoi")
         print("3. Retour")
 
     def afficher_menu_rapports(self):

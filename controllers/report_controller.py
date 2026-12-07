@@ -1,4 +1,4 @@
-from models.tournoi import Tournoi
+from models.tournament import Tournament
 from utils.stockage import charger_tournoi, lister_tournois
 
 class RapportManagementController:
@@ -31,7 +31,7 @@ class RapportManagementController:
         self.rapport_view.afficher_liste_joueurs(joueurs)
 
     def _charger_tous_les_tournois(self):
-        return [Tournoi.from_dict(charger_tournoi(nom))
+        return [Tournament.from_dict(charger_tournoi(nom))
                 for nom in lister_tournois()]
 
     def afficher_rapport_tournois(self):

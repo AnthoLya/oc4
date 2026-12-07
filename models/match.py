@@ -1,4 +1,4 @@
-from models.joueur import Joueur
+from models.player import Joueur
 
 
 class Match:

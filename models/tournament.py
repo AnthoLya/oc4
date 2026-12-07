@@ -2,10 +2,10 @@ import random
 from datetime import date
 from datetime import datetime
 from models.tour import Tour
-from models.joueur import Joueur
+from models.player import Joueur
 from models.match import Match
 
-class Tournoi:
+class Tournament:
     def __init__(self, nom_tournoi, lieu, date_de_debut, date_de_fin,
                  description="", nombre_de_tours=4):
         self._nom_tournoi = nom_tournoi

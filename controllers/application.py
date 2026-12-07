@@ -1,17 +1,17 @@
-from controllers.player_management import PlayerManagementController
-from controllers.rapport_management import RapportManagementController
-from controllers.tournament_manager import TournamentManager
-from views.joueur_view import JoueurView
+from controllers.player_controller import PlayerManagementController
+from controllers.report_controller import RapportManagementController
+from controllers.tournament_controller import TournamentManager
+from views.player_view import PlayerView
 from views.menu_view import MenuView
-from views.rapport_view import RapportView
-from views.tournoi_view import TournoiView
+from views.report_view import RapportView
+from views.tournament_view import TournoiView
 
 
 class Application:
     def __init__(self):
         self.menu_view = MenuView()
         self.joueurs_controller = PlayerManagementController(
-            self.menu_view, JoueurView())
+            self.menu_view, PlayerView(), self)
         self.tournois_controller = TournamentManager(
             self.menu_view, TournoiView())
         self.rapports_controller = RapportManagementController(

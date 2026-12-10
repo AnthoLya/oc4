@@ -1,5 +1,6 @@
 from models.tournament import Tournament
 from utils.stockage import load_tournaments, save_tournament
+from utils.constantes import NO_ACTIVE_TOURNAMENT_ERROR
 
 
 class TournamentController:
@@ -13,32 +14,31 @@ class TournamentController:
         ]
         self.tournament = None  # tournoi actif
 
-    def manage_tournaments(self):
-        is_running = True
-        while is_running:
-            self.menu_view.display_tournament_menu()
-            choice = self.menu_view.ask_user_choice()
-            if choice == "1":
-                self.create_tournament()
-            elif choice == "2":
-                self.load_tournament()
-            elif choice == "3":
-                self.add_player_to_tournament()
-            elif choice == "4":
-                self.generate_round()
-            elif choice == "5":
-                self.enter_results()
-            elif choice == "6":
-                is_running = False
-            else:
-                self.menu_view.display_message("Choix invalide.")
+def manage_tournaments(self):
+    actions = {
+        "1": self.create_tournament,
+        "2": self.load_tournament,
+        "3": self.add_player_to_tournament,
+        "4": self.generate_round,
+        "5": self.enter_results,
+    }
+    is_running = True
+    while is_running:
+        self.menu_view.display_tournament_menu(self.tournament)
+        choice = self.menu_view.ask_user_choice()
+        if choice in actions:
+            actions[choice]()
+        elif choice == QUIT_CHOICE:
+            is_running = False
+        else:
+            self.menu_view.display_message(INVALID_CHOICE)
 
     def create_tournament(self):
         (nom, lieu, debut, fin,
-         nombre_de_tours, description) = (
+        nombre_de_tours, description) = (
             self.tournament_view.ask_tournament_details())
         self.tournament = Tournament(
-            nom, lieu, debut, fin, description, nombre_de_tours
+        nom, lieu, debut, fin, description, nombre_de_tours
         )
         self.tournaments.append(self.tournament)
         self.save_current()
@@ -48,9 +48,7 @@ class TournamentController:
 
     def check_active_tournament(self):
         if self.tournament is None:
-            self.menu_view.display_message(
-                "Vous devez d'abord créer ou charger un tournoi."
-            )
+            self.menu_view.display_message(NO_ACTIVE_TOURNAMENT_ERROR)
             return False
         return True
 

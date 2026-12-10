@@ -1,36 +1,40 @@
-class MenuView:
-    def display_main_menu(self):
-        print("\n=== Gestionnaire de tournois d'échecs ===")
-        print("1. Menu des tournois")
-        print("2. Menu des joueurs")
-        print("3. Menu des rapports")
-        print("4. Quitter")
+from utils.constantes import (
+    MAIN_MENU_TITLE, MAIN_MENU_OPTIONS,
+    TOURNAMENT_MENU_TITLE, TOURNAMENT_MENU_OPTIONS,
+    PLAYER_MENU_TITLE, PLAYER_MENU_OPTIONS,
+    REPORT_MENU_TITLE, REPORT_MENU_OPTIONS,
+    ACTIVE_TOURNAMENT_LABEL, NO_ACTIVE_TOURNAMENT,
+    CHOICE_PROMPT,
+)
 
-    def display_tournament_menu(self):
-        print("\n--- Menu des tournois ---")
-        print("1. Créer un tournoi")
-        print("2. Charger un tournoi")
-        print("3. Ajouter un joueur au tournoi")
-        print("4. Generer le tour suivant")
-        print("5. Saisir les résultats du tour")
-        print("6. Retour")
+
+class MenuView:
+    def _display_menu(self, title, options, status=None):
+        print(f"\n{title}")
+        if status:
+            print(status)
+            print("-" * len(status))
+        for number, option in enumerate(options, start=1):
+            print(f"{number}. {option}")
+
+    def display_main_menu(self):
+        self._display_menu(MAIN_MENU_TITLE, MAIN_MENU_OPTIONS)
+
+    def display_tournament_menu(self, tournament=None):
+        if tournament:
+            status = ACTIVE_TOURNAMENT_LABEL.format(name=tournament.nom_tournoi)
+        else:
+            status = NO_ACTIVE_TOURNAMENT
+        self._display_menu(TOURNAMENT_MENU_TITLE, TOURNAMENT_MENU_OPTIONS, status)
 
     def display_player_menu(self):
-        print("\n--- Menu des joueurs ---")
-        print("1. Créer un joueur")
-        print("2. Retour")
+        self._display_menu(PLAYER_MENU_TITLE, PLAYER_MENU_OPTIONS)
 
     def display_report_menu(self):
-        print("\n--- Menu des rapports ---")
-        print("1. Liste des joueurs")
-        print("2. Liste des tournois")
-        print("3. Informations sur un tournoi")
-        print("4. Liste des joueurs d'un tournoi")
-        print("5. Liste des tours d'un tournoi")
-        print("6. Retour")
-
-    def ask_user_choice(self):
-        return input("Votre choix : ")
+        self._display_menu(REPORT_MENU_TITLE, REPORT_MENU_OPTIONS)
 
     def display_message(self, message):
-        print(message)
+        print(f"\n{message}")
+
+    def ask_user_choice(self):
+        return input(CHOICE_PROMPT)

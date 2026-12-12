@@ -1,15 +1,24 @@
 from datetime import date
 import re
 
+from utils.constantes import (
+    ERROR_DATE_TOO_EARLY,
+    ERROR_EMPTY_FIELD,
+    ERROR_INVALID_DATE,
+    ERROR_INVALID_ID,
+    ERROR_POSITIVE_INTEGER,
+    ID_PATTERN,
+)
+
 
 def ask_integer(question, defaut):
     while True:
         saisie = input(question)
         if saisie == "":
             return defaut
-        if saisie.isnumeric() and int(saisie) > 0:
+        if saisie.isdecimal() and int(saisie) > 0:
             return int(saisie)
-        print("Veuillez entrer un nombre entier positif.")
+        print(ERROR_POSITIVE_INTEGER)
 
 
 def ask_date(question, minimum=None):
@@ -18,11 +27,12 @@ def ask_date(question, minimum=None):
         try:
             resultat = date.fromisoformat(saisie)
         except ValueError:
-            print("Date invalide. Format attendu : AAAA-MM-JJ.")
+            print(ERROR_INVALID_DATE)
             continue
         if minimum is not None and resultat < minimum:
-            print("La date ne peut pas être avant le "
-                  f"{minimum.isoformat()}.")
+            print(ERROR_DATE_TOO_EARLY.format(
+                minimum=minimum.isoformat()
+            ))
             continue
         return resultat
 
@@ -30,10 +40,9 @@ def ask_date(question, minimum=None):
 def ask_identifiant(question):
     while True:
         saisie = input(question).strip()
-        if re.fullmatch(r"[A-Za-z]{2}\d{5}", saisie):
+        if re.fullmatch(ID_PATTERN, saisie):
             return saisie.upper()
-        print("Identifiant invalide. Il doit comporter 2 lettres "
-              "suivies de 5 chiffres (ex : AB12345).")
+        print(ERROR_INVALID_ID)
 
 
 def ask_texte(question):
@@ -41,4 +50,4 @@ def ask_texte(question):
         saisie = input(question).strip()
         if saisie:
             return saisie
-        print("Ce champ ne peut pas être vide.")
+        print(ERROR_EMPTY_FIELD)

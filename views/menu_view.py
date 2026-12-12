@@ -4,12 +4,14 @@ from utils.constantes import (
     PLAYER_MENU_TITLE, PLAYER_MENU_OPTIONS,
     REPORT_MENU_TITLE, REPORT_MENU_OPTIONS,
     ACTIVE_TOURNAMENT_LABEL, NO_ACTIVE_TOURNAMENT,
-    CHOICE_PROMPT,
+    CHOICE_PROMPT, PROMPT_MESSAGE,
 )
+from utils.screen import clear_screen
 
 
 class MenuView:
     def _display_menu(self, title, options, status=None):
+        clear_screen()
         print(f"\n{title}")
         if status:
             print(status)
@@ -35,6 +37,7 @@ class MenuView:
 
     def display_message(self, message):
         print(f"\n{message}")
+        input(PROMPT_MESSAGE)
 
     def ask_user_choice(self):
         return input(CHOICE_PROMPT)

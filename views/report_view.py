@@ -1,58 +1,91 @@
+from utils.constantes import (
+    AVAILABLE_TOURNAMENTS, DATETIME_FORMAT, INVALID_NUMBER,
+    MATCH_LINE, NO_PLAYER_SAVED, NO_ROUND_GENERATED, NO_SCORE,
+    NO_TOURNAMENT_SAVED, PLAYER_LINE, PROMPT_TOURNAMENT_NUMBER,
+    REPORT_PLAYERS_TITLE, REPORT_TOURNAMENTS_TITLE, ROUND_IN_PROGRESS,
+    ROUND_LINE, ROUNDS_TITLE, STATUS_FINISHED, STATUS_IN_PROGRESS,
+    TOURNAMENT_CHOICE_LINE, TOURNAMENT_INFO_DATES,
+    TOURNAMENT_INFO_DESCRIPTION, TOURNAMENT_INFO_PLACE,
+    TOURNAMENT_INFO_TITLE, TOURNAMENT_LINE,
+)
 from utils.saisie import ask_integer
 
 
 class ReportView:
     def display_player_list(self, players):
         if not players:
-            print("Aucun joueur enregistré.")
+            print(NO_PLAYER_SAVED)
             return
-        print("\n--- Joueurs (ordre alphabétique) ---")
+        print(f"\n{REPORT_PLAYERS_TITLE}")
         for player in players:
-            print(f"{player.nom} {player.prenom} "
-                  f"({player.identifiant})")
+            print(PLAYER_LINE.format(
+                nom=player.nom,
+                prenom=player.prenom,
+                identifiant=player.identifiant,
+            ))
 
     def display_tournament_list(self, tournaments):
         if not tournaments:
-            print("Aucun tournoi enregistré.")
+            print(NO_TOURNAMENT_SAVED)
             return
-        print("\n--- Tournois ---")
+        print(f"\n{REPORT_TOURNAMENTS_TITLE}")
         for tournoi in tournaments:
-            statut = "terminé" if tournoi.est_termine else "en cours"
-            print(f"{tournoi.nom_tournoi} - {tournoi.lieu} "
-                  f"({tournoi.date_de_debut} au {tournoi.date_de_fin})"
-                  f" - {statut}")
+            if tournoi.est_termine:
+                statut = STATUS_FINISHED
+            else:
+                statut = STATUS_IN_PROGRESS
+            print(TOURNAMENT_LINE.format(
+                nom=tournoi.nom_tournoi,
+                lieu=tournoi.lieu,
+                debut=tournoi.date_de_debut,
+                fin=tournoi.date_de_fin,
+                statut=statut,
+            ))
 
     def choose_tournament(self, tournaments):
-        print("\nTournois disponibles :")
+        print(f"\n{AVAILABLE_TOURNAMENTS}")
         for numero, tournoi in enumerate(tournaments, start=1):
-            print(f"{numero}. {tournoi.nom_tournoi} - {tournoi.lieu} "
-                  f"({tournoi.date_de_debut} au {tournoi.date_de_fin})")
+            print(TOURNAMENT_CHOICE_LINE.format(
+                numero=numero,
+                nom=tournoi.nom_tournoi,
+                lieu=tournoi.lieu,
+                debut=tournoi.date_de_debut,
+                fin=tournoi.date_de_fin,
+            ))
         while True:
-            numero = ask_integer("Numéro du tournoi : ", defaut=0)
+            numero = ask_integer(PROMPT_TOURNAMENT_NUMBER, defaut=0)
             if 1 <= numero <= len(tournaments):
                 return tournaments[numero - 1]
-            print("Ce numéro n'existe pas.")
+            print(INVALID_NUMBER)
 
     def display_tournament_info(self, tournament):
-        print(f"\n=== {tournament.nom_tournoi} ===")
-        print(f"Lieu : {tournament.lieu}")
-        print(f"Du {tournament.date_de_debut} "
-              f"au {tournament.date_de_fin}")
-        print(f"Description : {tournament.description}")
+        print("\n" + TOURNAMENT_INFO_TITLE.format(
+            nom=tournament.nom_tournoi))
+        print(TOURNAMENT_INFO_PLACE.format(lieu=tournament.lieu))
+        print(TOURNAMENT_INFO_DATES.format(
+            debut=tournament.date_de_debut,
+            fin=tournament.date_de_fin,
+        ))
+        print(TOURNAMENT_INFO_DESCRIPTION.format(
+            description=tournament.description))
 
     def display_rounds(self, tournament):
-        print(f"\n=== Tours de {tournament.nom_tournoi} ===")
+        print("\n" + ROUNDS_TITLE.format(nom=tournament.nom_tournoi))
         if not tournament.tours:
-            print("Aucun tour généré.")
+            print(NO_ROUND_GENERATED)
             return
         for tour in tournament.tours:
-            debut = tour.date_et_heure_debut.strftime("%d/%m/%Y %H:%M")
-            fin = (tour.date_et_heure_fin.strftime("%d/%m/%Y %H:%M")
-                   if tour.date_et_heure_fin else "en cours")
-            print(f"\n{tour.nom_de_tour} "
-                  f"(début : {debut} / fin : {fin})")
+            debut = tour.date_et_heure_debut.strftime(DATETIME_FORMAT)
+            if tour.date_et_heure_fin:
+                fin = tour.date_et_heure_fin.strftime(DATETIME_FORMAT)
+            else:
+                fin = ROUND_IN_PROGRESS
+            print("\n" + ROUND_LINE.format(
+                tour=tour.nom_de_tour, debut=debut, fin=fin))
             for match in tour.matchs:
-                score1 = match.score1 if match.score1 is not None else "-"
-                score2 = match.score2 if match.score2 is not None else "-"
-                print(f"  {match.player1.nom} ({score1}) vs "
-                      f"{match.player2.nom} ({score2})")
+                score1 = NO_SCORE if match.score1 is None else match.score1
+                score2 = NO_SCORE if match.score2 is None else match.score2
+                print(MATCH_LINE.format(
+                    joueur1=match.player1.nom, score1=score1,
+                    joueur2=match.player2.nom, score2=score2,
+                ))

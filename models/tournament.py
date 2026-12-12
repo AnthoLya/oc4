@@ -3,6 +3,13 @@ from datetime import date
 from models.tour import Tour
 from models.player import Player
 from models.match import Match
+from utils import stockage
+from utils.constantes import (
+    ERROR_TOURNAMENT_FINISHED,
+    ERROR_EVEN_PLAYERS,
+    ERROR_ROUND_IN_PROGRESS,
+    ROUND_NAME,
+)
 
 
 class Tournament:
@@ -18,10 +25,6 @@ class Tournament:
         self._players = []                   # list[Player]
         self._description = description
 
-    def create_tournament(self):
-        print(f"Tournoi créé : {self._nom_tournoi} à {self._lieu} "
-              f"({self._nombre_de_tours} tours)")
-
     def add_player(self, player):
         self._players.append(player)
 
@@ -30,8 +33,8 @@ class Tournament:
         scores = {j.identifiant: 0.0 for j in self._players}
         for tour in self._tours:
             for match in tour.matchs:
-                scores[match.player1.identifiant] += match.score1
-                scores[match.player2.identifiant] += match.score2
+                scores[match.player1.identifiant] += match.score1 or 0.0
+                scores[match.player2.identifiant] += match.score2 or 0.0
         return scores
 
     def _player_has_already_played(self, player_a, player_b):
@@ -45,11 +48,11 @@ class Tournament:
     def generate_pairs(self):
         """Crée le prochain Tour. Lève ValueError si c'est impossible."""
         if self._tour_actuel >= self._nombre_de_tours:
-            raise ValueError("Le tournoi est terminé.")
+            raise ValueError(ERROR_TOURNAMENT_FINISHED)
         if len(self._players) < 2 or len(self._players) % 2 != 0:
-            raise ValueError("Il faut un nombre pair de joueurs (minimum 2).")
+            raise ValueError(ERROR_EVEN_PLAYERS)
         if self._tours and not self._tours[-1].tour_est_termine:
-            raise ValueError("Saisissez d'abord les résultats du tour en cours.")
+            raise ValueError(ERROR_ROUND_IN_PROGRESS)
 
         players = list(self._players)
         random.shuffle(players)  # départage aléatoire des égalités
@@ -66,7 +69,7 @@ class Tournament:
             matchs.append(Match(player1, opponent))
 
         self._tour_actuel += 1
-        tour = Tour(f"Round {self._tour_actuel}", matchs)
+        tour = Tour(ROUND_NAME.format(number=self._tour_actuel), matchs)
         self._tours.append(tour)
         return tour
 
@@ -103,6 +106,13 @@ class Tournament:
         tournoi._tours = [Tour.from_dict(t) for t in data["tours"]]
         tournoi._players = [Player.from_dict(j) for j in data["joueurs"]]
         return tournoi
+
+    def save(self):
+        stockage.save_tournament(self.to_dict())
+
+    @classmethod
+    def load_all(cls):
+        return [cls.from_dict(d) for d in stockage.load_tournaments()]
 
     @property
     def nom_tournoi(self):

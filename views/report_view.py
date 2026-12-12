@@ -6,7 +6,7 @@ from utils.constantes import (
     ROUND_LINE, ROUNDS_TITLE, STATUS_FINISHED, STATUS_IN_PROGRESS,
     TOURNAMENT_CHOICE_LINE, TOURNAMENT_INFO_DATES,
     TOURNAMENT_INFO_DESCRIPTION, TOURNAMENT_INFO_PLACE,
-    TOURNAMENT_INFO_TITLE, TOURNAMENT_LINE,
+    TOURNAMENT_INFO_TITLE, TOURNAMENT_LINE, PROMPT_CONTINUE,
 )
 from utils.saisie import ask_integer
 
@@ -15,6 +15,7 @@ class ReportView:
     def display_player_list(self, players):
         if not players:
             print(NO_PLAYER_SAVED)
+            input(PROMPT_CONTINUE)
             return
         print(f"\n{REPORT_PLAYERS_TITLE}")
         for player in players:
@@ -23,10 +24,12 @@ class ReportView:
                 prenom=player.prenom,
                 identifiant=player.identifiant,
             ))
+        input(PROMPT_CONTINUE)
 
     def display_tournament_list(self, tournaments):
         if not tournaments:
             print(NO_TOURNAMENT_SAVED)
+            input(PROMPT_CONTINUE)
             return
         print(f"\n{REPORT_TOURNAMENTS_TITLE}")
         for tournoi in tournaments:
@@ -41,6 +44,7 @@ class ReportView:
                 fin=tournoi.date_de_fin,
                 statut=statut,
             ))
+        input(PROMPT_CONTINUE)
 
     def choose_tournament(self, tournaments):
         print(f"\n{AVAILABLE_TOURNAMENTS}")
@@ -68,11 +72,13 @@ class ReportView:
         ))
         print(TOURNAMENT_INFO_DESCRIPTION.format(
             description=tournament.description))
+        input(PROMPT_CONTINUE)
 
     def display_rounds(self, tournament):
         print("\n" + ROUNDS_TITLE.format(nom=tournament.nom_tournoi))
         if not tournament.tours:
             print(NO_ROUND_GENERATED)
+            input(PROMPT_CONTINUE)
             return
         for tour in tournament.tours:
             debut = tour.date_et_heure_debut.strftime(DATETIME_FORMAT)
@@ -89,3 +95,4 @@ class ReportView:
                     joueur1=match.player1.nom, score1=score1,
                     joueur2=match.player2.nom, score2=score2,
                 ))
+        input(PROMPT_CONTINUE)

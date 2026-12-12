@@ -1,4 +1,7 @@
 from utils.saisie import ask_integer, ask_date
+from utils.constantes import (
+    PROMPT_CONTINUE
+)
 
 
 class TournamentView:
@@ -58,6 +61,7 @@ class TournamentView:
         print(f"\n{tour.nom_de_tour}")
         for match in tour.matchs:
             print(f"  {match.player1.nom} vs {match.player2.nom}")
+        input(PROMPT_CONTINUE)
 
     def ask_match_result(self, match):
         print(f"\n{match.player1.nom} vs {match.player2.nom}")

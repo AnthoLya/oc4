@@ -52,9 +52,11 @@ class TournamentView:
                 return players[choice_index]
             else:
                 print("Choix invalide.")
+                input(PROMPT_CONTINUE)
                 return None
         except ValueError:
             print("Choix invalide.")
+            input(PROMPT_CONTINUE)
             return None
 
     def display_round(self, tour):

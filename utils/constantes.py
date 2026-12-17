@@ -132,3 +132,19 @@ ERROR_EMPTY_FIELD = "Ce champ ne peut pas être vide."
 
 # Format de l'identifiant national d'échecs
 ID_PATTERN = r"[A-Za-z]{2}\d{5}"
+
+# Vue tournoi
+DEFAULT_ROUNDS = 4
+PROMPT_TOURNAMENT_NAME = "Nom du tournoi : "
+PROMPT_LOCATION = "Lieu : "
+PROMPT_START_DATE = "Date de début (AAAA-MM-JJ) : "
+PROMPT_END_DATE = "Date de fin (AAAA-MM-JJ) : "
+PROMPT_ROUNDS = "Nombre de tours ({default} par défaut) : "
+PROMPT_DESCRIPTION = "Description : "
+PROMPT_RESULT = "Résultat : "
+CHOOSE_PLAYER_TITLE = "--- Choisir un joueur ---"
+ROUND_RESULTS_TITLE = "Résultats de {name}"
+RANKING_TITLE = "Classement"
+TOURNAMENT_SUMMARY = "{nom} - {lieu} ({debut} au {fin})"
+RESULT_WIN = "{number}. Victoire de {name}"
+RESULT_DRAW = "3. Match nul"

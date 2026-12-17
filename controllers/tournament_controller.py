@@ -119,8 +119,11 @@ class TournamentController:
             return
         tour = tours[-1]
         for match in tour.matchs:
+            if match.score1 is not None:
+                continue  # résultat déjà saisi
             score1, score2 = self.tournament_view.ask_match_result(match)
             match.definir_resultat(score1, score2)
+            self.tournament.save()
         tour.terminer_tour()
         self.tournament.save()
         self.tournament_view.display_round_scores(tour)

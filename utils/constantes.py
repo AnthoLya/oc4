@@ -95,6 +95,7 @@ TOURNAMENT_CHOICE_LINE = (
 )
 PROMPT_TOURNAMENT_NUMBER = "Numéro du tournoi : "
 INVALID_NUMBER = "Ce numéro n'existe pas."
+BACK_OPTION = "Retour"
 
 # Rapports : détails d'un tournoi
 TOURNAMENT_INFO_TITLE = "=== {nom} ==="

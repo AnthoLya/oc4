@@ -6,7 +6,7 @@ from utils.constantes import (
     ROUND_LINE, ROUNDS_TITLE, STATUS_FINISHED, STATUS_IN_PROGRESS,
     TOURNAMENT_CHOICE_LINE, TOURNAMENT_INFO_DATES,
     TOURNAMENT_INFO_DESCRIPTION, TOURNAMENT_INFO_PLACE,
-    TOURNAMENT_INFO_TITLE, TOURNAMENT_LINE, PROMPT_CONTINUE,
+    TOURNAMENT_INFO_TITLE, TOURNAMENT_LINE, PROMPT_CONTINUE, BACK_OPTION
 )
 from utils.saisie import ask_integer
 
@@ -56,8 +56,12 @@ class ReportView:
                 debut=tournoi.date_de_debut,
                 fin=tournoi.date_de_fin,
             ))
+        retun_choice = len(tournaments) + 1
+        print(f"{retun_choice}. {BACK_OPTION}")
         while True:
             numero = ask_integer(PROMPT_TOURNAMENT_NUMBER, defaut=0)
+            if numero == retun_choice:
+                return None
             if 1 <= numero <= len(tournaments):
                 return tournaments[numero - 1]
             print(INVALID_NUMBER)

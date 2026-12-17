@@ -25,6 +25,7 @@ from utils.constantes import (
     ROUND_RESULTS_TITLE,
     TOURNAMENT_CHOICE_LINE,
     TOURNAMENT_SUMMARY,
+    BACK_OPTION
 )
 
 
@@ -64,8 +65,12 @@ class TournamentView:
                 debut=tournoi.date_de_debut,
                 fin=tournoi.date_de_fin,
             ))
+        retun_choice = len(tournaments) + 1
+        print(f"{retun_choice}. {BACK_OPTION}")
         while True:
             numero = ask_integer(PROMPT_TOURNAMENT_NUMBER, defaut=0)
+            if numero == retun_choice:
+                return None
             if 1 <= numero <= len(tournaments):
                 return tournaments[numero - 1]
             print(INVALID_NUMBER)

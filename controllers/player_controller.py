@@ -1,6 +1,5 @@
 from models.player import Player
 from utils.constantes import (
-    DUPLICATE_ID_ERROR,
     INVALID_CHOICE,
     PLAYER_CREATED,
     PLAYER_QUIT_CHOICE,
@@ -33,12 +32,8 @@ class PlayerController:
 
     def create_player(self):
         nom, prenom, identifiant, date_de_naissance = (
-            self.player_view.ask_player_info()
+            self.player_view.ask_player_info(self.identifiant_existe)
         )
-        identifiant = identifiant.strip().upper()
-        while self.identifiant_existe(identifiant):
-            self.menu_view.display_message(DUPLICATE_ID_ERROR)
-            identifiant = self.player_view.ask_identifiant().strip().upper()
         player = Player(nom, prenom, identifiant, date_de_naissance)
         player.save()
         self.players.append(player)

@@ -125,6 +125,7 @@ CHOICE_PROMPT = "Votre choix : "
 ERROR_POSITIVE_INTEGER = "Veuillez entrer un nombre entier positif."
 ERROR_INVALID_DATE = "Date invalide. Format attendu : AAAA-MM-JJ."
 ERROR_DATE_TOO_EARLY = "La date ne peut pas être avant le {minimum}."
+ERROR_DATE_TOO_LATE = "La date ne peut pas être apres le {maximum}."
 ERROR_INVALID_ID = (
     "Identifiant invalide. Il doit comporter 2 lettres "
     "suivies de 5 chiffres (ex : AB12345)."

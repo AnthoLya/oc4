@@ -6,7 +6,7 @@ from utils.constantes import (
     PROMPT_NATIONAL_ID,
 )
 from utils.saisie import ask_date, ask_identifiant, ask_texte
-
+from datetime import date
 
 class PlayerView:
 
@@ -17,7 +17,7 @@ class PlayerView:
         while identifiant_existe(identifiant):
             print(DUPLICATE_ID_ERROR)
             identifiant = self.ask_identifiant()
-        date_de_naissance = ask_date(PROMPT_BIRTH_DATE)
+        date_de_naissance = ask_date(PROMPT_BIRTH_DATE, maximum=date.today())
         return nom, prenom, identifiant, date_de_naissance
 
     def ask_identifiant(self):

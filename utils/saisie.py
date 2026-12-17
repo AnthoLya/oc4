@@ -3,6 +3,7 @@ import re
 
 from utils.constantes import (
     ERROR_DATE_TOO_EARLY,
+    ERROR_DATE_TOO_LATE,
     ERROR_EMPTY_FIELD,
     ERROR_INVALID_DATE,
     ERROR_INVALID_ID,
@@ -21,9 +22,9 @@ def ask_integer(question, defaut):
         print(ERROR_POSITIVE_INTEGER)
 
 
-def ask_date(question, minimum=None):
+def ask_date(question, minimum=None, maximum=None):
     while True:
-        saisie = input(question)
+        saisie = input(question).strip()
         try:
             resultat = date.fromisoformat(saisie)
         except ValueError:
@@ -32,6 +33,11 @@ def ask_date(question, minimum=None):
         if minimum is not None and resultat < minimum:
             print(ERROR_DATE_TOO_EARLY.format(
                 minimum=minimum.isoformat()
+            ))
+            continue
+        if maximum is not None and resultat > maximum:
+            print(ERROR_DATE_TOO_LATE.format(
+                maximum=maximum.isoformat()
             ))
             continue
         return resultat

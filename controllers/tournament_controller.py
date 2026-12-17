@@ -50,8 +50,15 @@ class TournamentController:
             return False
         return True
 
+    def tournament_existe(self, nom, date_de_debut):
+        return any(
+            t.nom_tournoi.casefold() == nom.casefold()
+            and str(t.date_de_debut) == str(date_de_debut)
+            for t in self.tournaments
+        )
+
     def create_tournament(self):
-        details = self.tournament_view.ask_tournament_details()
+        details = self.tournament_view.ask_tournament_details(self.tournament_existe)
         nom, lieu, debut, fin, nombre_de_tours, description = details
         self.tournament = Tournament(
             nom, lieu, debut, fin, description, nombre_de_tours

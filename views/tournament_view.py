@@ -25,16 +25,21 @@ from utils.constantes import (
     ROUND_RESULTS_TITLE,
     TOURNAMENT_CHOICE_LINE,
     TOURNAMENT_SUMMARY,
-    BACK_OPTION
+    BACK_OPTION,
+    DUPLICATE_TOURNAMENT_ERROR
 )
 
 
 class TournamentView:
 
-    def ask_tournament_details(self):
+    def ask_tournament_details(self, tournoi_existe):
         nom_tournoi = ask_texte(PROMPT_TOURNAMENT_NAME)
         lieu = ask_texte(PROMPT_LOCATION)
         date_de_debut = ask_date(PROMPT_START_DATE)
+        while tournoi_existe(nom_tournoi, date_de_debut):
+            print(DUPLICATE_TOURNAMENT_ERROR)
+            nom_tournoi = ask_texte(PROMPT_TOURNAMENT_NAME)
+            date_de_debut = ask_date(PROMPT_START_DATE)
         date_de_fin = ask_date(PROMPT_END_DATE, minimum=date_de_debut)
         nombre_de_tours = ask_integer(
             PROMPT_ROUNDS.format(default=DEFAULT_ROUNDS), DEFAULT_ROUNDS)

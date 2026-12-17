@@ -131,7 +131,9 @@ ERROR_INVALID_ID = (
     "suivies de 5 chiffres (ex : AB12345)."
 )
 ERROR_EMPTY_FIELD = "Ce champ ne peut pas être vide."
-
+DUPLICATE_TOURNAMENT_ERROR = (
+    "Un tournoi avec ce nom et cette date de début existe déjà."
+)
 # Format de l'identifiant national d'échecs
 ID_PATTERN = r"[A-Za-z]{2}\d{5}"
 

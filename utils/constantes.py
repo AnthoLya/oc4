@@ -2,6 +2,7 @@
 INVALID_CHOICE = "Choix invalide."
 PROMPT_MESSAGE = "Appuyez sur Entrée pour continuer..."
 PROMPT_CONTINUE = "Appuyez sur Entrée pour continuer..."
+PROGRAM_INTERRUPTED = "Programme interrompu."
 
 # Messages tournois
 NO_TOURNAMENT_SAVED = "Aucun tournoi enregistré."

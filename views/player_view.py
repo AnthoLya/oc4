@@ -8,6 +8,7 @@ from utils.constantes import (
 from utils.saisie import ask_date, ask_identifiant, ask_texte
 from datetime import date
 
+
 class PlayerView:
 
     def ask_player_info(self, identifiant_existe):
